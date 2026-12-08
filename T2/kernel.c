@@ -1,0 +1,467 @@
+/* T2: mini sistema operacional para o Mancha.
+ * A lógica fica em C; ponte.asm só traduz a ABI da BIOS para a ABI do mcc. */
+
+#define N_PROCESSOS 8
+#define FILA_VAZIA 0
+#define PRONTO 1
+#define BLOQUEADO 2
+#define EXECUTANDO 3
+#define MORTO 4
+#define BLOQUEIO_LEITURA 1
+#define BLOQUEIO_ESPERA 2
+#define QUANTUM 8
+#define LIMITE_USUARIO 0xD000
+#define ESCALONADOR_ROUND_ROBIN 1
+
+#define SO_LE 0
+#define SO_ESCREVE 1
+#define SO_CRIA_PROC 2
+#define SO_MATA_PROC 3
+#define SO_ESPERA_PROC 4
+
+struct Processo {
+    int usado;
+    int pid;
+    int estado;
+    int quadro[16];
+    int espera_pid;
+    int bloqueio;
+    int pendencia;
+    int criacao;
+    int termino;
+    int preempcoes;
+    int entradas_pronto;
+    int entradas_bloqueado;
+    int entradas_executando;
+    int tempo_pronto;
+    int tempo_bloqueado;
+    int tempo_executando;
+    int inicio_estado;
+    int inicio_espera;
+    int resposta_total;
+    int respostas;
+    int na_fila;
+};
+
+struct Processo tabela[N_PROCESSOS];
+int pilhas[N_PROCESSOS][64];
+int pilha_idle[32];
+int fila[N_PROCESSOS];
+int fila_inicio;
+int fila_fim;
+int fila_n;
+int atual;
+int proximo_pid;
+int tempo;
+int total_criados;
+int total_preempcoes;
+int total_interrupcoes_relogio;
+int total_interrupcoes_console;
+int total_interrupcoes_disco;
+int tempo_ocioso;
+int quantum_restante;
+
+void kernel_putc(int c);
+int kernel_console_disponivel(void);
+int kernel_console_le(void);
+void kernel_imprime(char *s);
+void kernel_imprime_dec(int n);
+void kernel_halt(void);
+
+void entrada_init(void);
+void entrada_a(void);
+void entrada_b(void);
+void entrada_leitor(void);
+void so_idle(void);
+int so_escreve(int c);
+int so_le(void);
+int so_cria(void (*f)(void));
+int so_mata(int pid);
+int so_espera(int pid);
+
+void copia(int *destino, int *origem)
+{
+    int i;
+    for (i = 0; i < 16; i = i + 1) destino[i] = origem[i];
+}
+
+void mede_mudanca(int p, int novo)
+{
+    int antigo;
+    int delta;
+
+    antigo = tabela[p].estado;
+    delta = tempo - tabela[p].inicio_estado;
+    if (antigo == PRONTO) tabela[p].tempo_pronto = tabela[p].tempo_pronto + delta;
+    if (antigo == BLOQUEADO) tabela[p].tempo_bloqueado = tabela[p].tempo_bloqueado + delta;
+    if (antigo == EXECUTANDO) tabela[p].tempo_executando = tabela[p].tempo_executando + delta;
+
+    tabela[p].estado = novo;
+    tabela[p].inicio_estado = tempo;
+    if (novo == PRONTO) {
+        tabela[p].entradas_pronto = tabela[p].entradas_pronto + 1;
+        tabela[p].inicio_espera = tempo;
+    }
+    if (novo == BLOQUEADO) tabela[p].entradas_bloqueado = tabela[p].entradas_bloqueado + 1;
+    if (novo == EXECUTANDO) {
+        tabela[p].entradas_executando = tabela[p].entradas_executando + 1;
+        if (antigo == PRONTO) {
+            tabela[p].resposta_total = tabela[p].resposta_total + tempo - tabela[p].inicio_espera;
+            tabela[p].respostas = tabela[p].respostas + 1;
+        }
+    }
+}
+
+void enfileira(int p)
+{
+    if (p < 0 || p >= N_PROCESSOS || tabela[p].na_fila || tabela[p].estado != PRONTO) return;
+    if (fila_n >= N_PROCESSOS) return;
+    fila[fila_fim] = p;
+    fila_fim = fila_fim + 1;
+    if (fila_fim >= N_PROCESSOS) fila_fim = 0;
+    fila_n = fila_n + 1;
+    tabela[p].na_fila = 1;
+}
+
+int desenfileira(void)
+{
+    int p;
+    while (fila_n > 0) {
+        p = fila[fila_inicio];
+        fila_inicio = fila_inicio + 1;
+        if (fila_inicio >= N_PROCESSOS) fila_inicio = 0;
+        fila_n = fila_n - 1;
+        if (tabela[p].na_fila && tabela[p].estado == PRONTO) {
+            tabela[p].na_fila = 0;
+            return p;
+        }
+        tabela[p].na_fila = 0;
+    }
+    return -1;
+}
+
+int busca_pid(int pid)
+{
+    int i;
+    for (i = 0; i < N_PROCESSOS; i = i + 1)
+        if (tabela[i].usado && tabela[i].pid == pid) return i;
+    return -1;
+}
+
+int cria_processo(int entrada)
+{
+    int p;
+    int i;
+
+    for (p = 0; p < N_PROCESSOS; p = p + 1)
+        if (!tabela[p].usado || tabela[p].estado == MORTO) break;
+    if (p >= N_PROCESSOS) return -1;
+
+    tabela[p].usado = 1;
+    tabela[p].pid = proximo_pid;
+    proximo_pid = proximo_pid + 1;
+    tabela[p].estado = FILA_VAZIA;
+    tabela[p].espera_pid = -1;
+    tabela[p].bloqueio = 0;
+    tabela[p].pendencia = 0;
+    tabela[p].criacao = tempo;
+    tabela[p].termino = 0;
+    tabela[p].preempcoes = 0;
+    tabela[p].entradas_pronto = 0;
+    tabela[p].entradas_bloqueado = 0;
+    tabela[p].entradas_executando = 0;
+    tabela[p].tempo_pronto = 0;
+    tabela[p].tempo_bloqueado = 0;
+    tabela[p].tempo_executando = 0;
+    tabela[p].inicio_estado = tempo;
+    tabela[p].inicio_espera = tempo;
+    tabela[p].resposta_total = 0;
+    tabela[p].respostas = 0;
+    tabela[p].na_fila = 0;
+    for (i = 0; i < 16; i = i + 1) tabela[p].quadro[i] = 0;
+
+    tabela[p].quadro[6] = (int) &pilhas[p][64];
+    tabela[p].quadro[7] = entrada;
+    tabela[p].quadro[8] = 0;             /* usuário, E/S desabilitada */
+    tabela[p].quadro[12] = 0;            /* cs */
+    tabela[p].quadro[13] = LIMITE_USUARIO;
+    tabela[p].quadro[14] = 0;            /* ds */
+    tabela[p].quadro[15] = LIMITE_USUARIO;
+    total_criados = total_criados + 1;
+    mede_mudanca(p, PRONTO);
+    enfileira(p);
+    return tabela[p].pid;
+}
+
+void acorda_esperas(int pid)
+{
+    int i;
+    for (i = 0; i < N_PROCESSOS; i = i + 1) {
+        if (tabela[i].usado && tabela[i].estado == BLOQUEADO &&
+            tabela[i].bloqueio == BLOQUEIO_ESPERA && tabela[i].espera_pid == pid) {
+            tabela[i].quadro[0] = 0;
+            tabela[i].espera_pid = -1;
+            tabela[i].bloqueio = 0;
+            mede_mudanca(i, PRONTO);
+            enfileira(i);
+        }
+    }
+}
+
+void termina_processo(int p)
+{
+    int pid;
+    if (p < 0 || !tabela[p].usado || tabela[p].estado == MORTO) return;
+    pid = tabela[p].pid;
+    tabela[p].termino = tempo;
+    mede_mudanca(p, MORTO);
+    tabela[p].na_fila = 0;
+    acorda_esperas(pid);
+}
+
+void carrega_idle(int *quadro)
+{
+    int i;
+    for (i = 0; i < 16; i = i + 1) quadro[i] = 0;
+    quadro[6] = (int) &pilha_idle[32];
+    quadro[7] = (int) so_idle;
+    quadro[8] = 0xA000;
+}
+
+void seleciona(int *quadro)
+{
+    int p;
+    p = desenfileira();
+    if (p < 0) {
+        atual = -1;
+        carrega_idle(quadro);
+        return;
+    }
+    atual = p;
+    mede_mudanca(p, EXECUTANDO);
+    quantum_restante = QUANTUM;
+    copia(quadro, tabela[p].quadro);
+}
+
+/* Alternativa pedida no enunciado: menor média de uso ganha prioridade. */
+int escolhe_prioridade(void)
+{
+    int i;
+    int melhor;
+    int melhor_prio;
+    melhor = -1;
+    melhor_prio = 32767;
+    for (i = 0; i < N_PROCESSOS; i = i + 1)
+        if (tabela[i].usado && tabela[i].estado == PRONTO && tabela[i].respostas < 32767) {
+            if (tabela[i].tempo_executando < melhor_prio) {
+                melhor = i;
+                melhor_prio = tabela[i].tempo_executando;
+            }
+        }
+    return melhor;
+}
+
+void escalonador(int *quadro)
+{
+    int i;
+
+    tempo = tempo + 1;
+    total_interrupcoes_relogio = total_interrupcoes_relogio + 1;
+    if (atual < 0) tempo_ocioso = tempo_ocioso + 1;
+    if (atual >= 0) copia(tabela[atual].quadro, quadro);
+
+    /* Uma leitura bloqueada acorda assim que a BIOS tiver colocado um
+     * caractere no buffer circular. */
+    for (i = 0; i < N_PROCESSOS; i = i + 1) {
+        if (tabela[i].usado && tabela[i].estado == BLOQUEADO &&
+            tabela[i].bloqueio == BLOQUEIO_LEITURA && kernel_console_disponivel()) {
+            tabela[i].quadro[0] = kernel_console_le();
+            tabela[i].bloqueio = 0;
+            mede_mudanca(i, PRONTO);
+            enfileira(i);
+        }
+    }
+
+    if (atual >= 0 && tabela[atual].estado == EXECUTANDO) {
+        quantum_restante = quantum_restante - 1;
+        if (quantum_restante > 0) {
+            copia(quadro, tabela[atual].quadro);
+            return;
+        }
+        tabela[atual].preempcoes = tabela[atual].preempcoes + 1;
+        total_preempcoes = total_preempcoes + 1;
+        mede_mudanca(atual, PRONTO);
+        enfileira(atual);
+        atual = -1;
+    }
+    seleciona(quadro);
+}
+
+void imprime_relatorio(void)
+{
+    int i;
+    int media;
+    kernel_imprime("\n=== T2: metricas ===\ncriadas: ");
+    kernel_imprime_dec(total_criados);
+    kernel_imprime("\nrelogio: ");
+    kernel_imprime_dec(total_interrupcoes_relogio);
+    kernel_imprime("\nocios: ");
+    kernel_imprime_dec(tempo_ocioso);
+    kernel_imprime("\npreempcoes: ");
+    kernel_imprime_dec(total_preempcoes);
+    kernel_imprime("\nprocessos:\n");
+    for (i = 0; i < N_PROCESSOS; i = i + 1) {
+        if (tabela[i].usado) {
+            kernel_imprime("pid=");
+            kernel_imprime_dec(tabela[i].pid);
+            kernel_imprime(" retorno=");
+            kernel_imprime_dec(tabela[i].termino - tabela[i].criacao);
+            kernel_imprime(" preempcoes=");
+            kernel_imprime_dec(tabela[i].preempcoes);
+            kernel_imprime(" estados(P/B/E)=");
+            kernel_imprime_dec(tabela[i].entradas_pronto);
+            kernel_putc('/');
+            kernel_imprime_dec(tabela[i].entradas_bloqueado);
+            kernel_putc('/');
+            kernel_imprime_dec(tabela[i].entradas_executando);
+            kernel_imprime(" tempo(P/B/E)=");
+            kernel_imprime_dec(tabela[i].tempo_pronto);
+            kernel_putc('/');
+            kernel_imprime_dec(tabela[i].tempo_bloqueado);
+            kernel_putc('/');
+            kernel_imprime_dec(tabela[i].tempo_executando);
+            if (tabela[i].respostas > 0) {
+                media = tabela[i].resposta_total / tabela[i].respostas;
+                kernel_imprime(" resposta_media=");
+                kernel_imprime_dec(media);
+            }
+            kernel_putc('\n');
+        }
+    }
+}
+
+void inicializa(int *quadro_boot)
+{
+    int i;
+    for (i = 0; i < N_PROCESSOS; i = i + 1) tabela[i].usado = 0;
+    fila_inicio = 0;
+    fila_fim = 0;
+    fila_n = 0;
+    atual = cria_processo((int) entrada_init);
+    atual = busca_pid(atual);
+    mede_mudanca(atual, EXECUTANDO);
+    quantum_restante = QUANTUM;
+    copia(quadro_boot, tabela[atual].quadro);
+}
+
+int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
+{
+    int alvo;
+    int retorno;
+    int p;
+
+    (void) a2;
+    (void) a3;
+    (void) a4;
+    if (atual >= 0) copia(tabela[atual].quadro, quadro);
+    retorno = 0;
+
+    if (numero == SO_LE) {
+        if (kernel_console_disponivel()) retorno = kernel_console_le();
+        else {
+            tabela[atual].bloqueio = BLOQUEIO_LEITURA;
+            tabela[atual].quadro[0] = 0;
+            mede_mudanca(atual, BLOQUEADO);
+            atual = -1;
+            seleciona(quadro);
+            return quadro[0];
+        }
+    } else if (numero == SO_ESCREVE) {
+        kernel_putc(a1);
+    } else if (numero == SO_CRIA_PROC) {
+        retorno = cria_processo(a1);
+    } else if (numero == SO_MATA_PROC) {
+        alvo = a1;
+        if (alvo < 0) p = atual;
+        else p = busca_pid(alvo);
+        if (p < 0) retorno = -1;
+        else {
+            termina_processo(p);
+            if (p == atual) {
+                if (p == 0) {
+                    imprime_relatorio();
+                    kernel_halt();
+                }
+                atual = -1;
+                seleciona(quadro);
+                return quadro[0];
+            }
+        }
+    } else if (numero == SO_ESPERA_PROC) {
+        alvo = busca_pid(a1);
+        if (alvo < 0 || alvo == atual) retorno = -1;
+        else if (tabela[alvo].estado == MORTO) retorno = 0;
+        else {
+            tabela[atual].espera_pid = a1;
+            tabela[atual].bloqueio = BLOQUEIO_ESPERA;
+            tabela[atual].quadro[0] = 0;
+            mede_mudanca(atual, BLOQUEADO);
+            atual = -1;
+            seleciona(quadro);
+            return quadro[0];
+        }
+    } else retorno = -1;
+
+    tabela[atual].quadro[0] = retorno;
+    copia(quadro, tabela[atual].quadro);
+    return quadro[0];
+}
+
+/* Processos de demonstração: todos os acessos privilegiados passam por
+ * chamadas de sistema. */
+void atraso(void)
+{
+    int i;
+    i = 0;
+    while (i < 120) i = i + 1;
+}
+
+void entrada_a(void)
+{
+    int i;
+    for (i = 0; i < 5; i = i + 1) {
+        so_escreve('A');
+        atraso();
+    }
+    so_mata(-1);
+}
+
+void entrada_b(void)
+{
+    int i;
+    for (i = 0; i < 5; i = i + 1) {
+        so_escreve('B');
+        atraso();
+    }
+    so_mata(-1);
+}
+
+void entrada_leitor(void)
+{
+    int c;
+    so_escreve('?');
+    c = so_le();
+    so_escreve(c);
+    so_mata(-1);
+}
+
+void entrada_init(void)
+{
+    int a;
+    int b;
+    a = so_cria(entrada_a);
+    b = so_cria(entrada_b);
+    so_espera(a);
+    so_espera(b);
+    so_mata(-1);
+}
