@@ -9,7 +9,7 @@
 #define MORTO 4
 #define BLOQUEIO_LEITURA 1
 #define BLOQUEIO_ESPERA 2
-#define QUANTUM 8
+#define QUANTUM 3
 #define LIMITE_USUARIO 0xD000
 #define SR_USUARIO_SEM_E_S 0x0000
 #define SR_SUPERVISOR_COM_E_S 0xA000
@@ -19,6 +19,9 @@
 #define PRIORIDADE_ESCALA 1000
 #define PRIORIDADE_INICIAL 500
 #define DEMO_COM_LEITOR 1
+#ifndef TESTE_PREEMPCACAO
+#define TESTE_PREEMPCACAO 0
+#endif
 
 #define SO_LE 0
 #define SO_ESCREVE 1
@@ -66,18 +69,12 @@ int total_criados;
 int total_preempcoes;
 int total_interrupcoes_relogio;
 int total_interrupcoes_console;
-int total_interrupcoes_disco;
 int tempo_ocioso;
 int quantum_restante;
 
 void registra_interrupcao_console(void)
 {
     total_interrupcoes_console = total_interrupcoes_console + 1;
-}
-
-void registra_interrupcao_disco(void)
-{
-    total_interrupcoes_disco = total_interrupcoes_disco + 1;
 }
 
 void kernel_putc(int c);
@@ -97,6 +94,10 @@ int so_le(void);
 int so_cria(void (*f)(void));
 int so_mata(int pid);
 int so_espera(int pid);
+
+#if TESTE_PREEMPCACAO
+#include "teste_preempcao.c"
+#endif
 
 void copia(int *destino, int *origem)
 {
@@ -390,13 +391,11 @@ void imprime_relatorio(void)
     int media;
     kernel_imprime("\n=== T2: metricas ===\ncriadas: ");
     kernel_imprime_dec(total_criados);
-    kernel_imprime("\nrelogio: ");
+    kernel_imprime("\ninterrupcoes_relogio: ");
     kernel_imprime_dec(total_interrupcoes_relogio);
-    kernel_imprime("\ninterrupcoes(console/disco): ");
+    kernel_imprime("\ninterrupcoes(console): ");
     kernel_imprime_dec(total_interrupcoes_console);
-    kernel_putc('/');
-    kernel_imprime_dec(total_interrupcoes_disco);
-    kernel_imprime("\nocios: ");
+    kernel_imprime("\ntempo_ocioso: ");
     kernel_imprime_dec(tempo_ocioso);
     kernel_imprime("\npreempcoes: ");
     kernel_imprime_dec(total_preempcoes);
@@ -409,17 +408,17 @@ void imprime_relatorio(void)
         if (tabela[i].usado) {
             kernel_imprime("pid=");
             kernel_imprime_dec(tabela[i].pid);
-            kernel_imprime(" retorno=");
+            kernel_imprime(" tempo_retorno=");
             kernel_imprime_dec(tabela[i].termino - tabela[i].criacao);
             kernel_imprime(" preempcoes=");
             kernel_imprime_dec(tabela[i].preempcoes);
-            kernel_imprime(" estados(P/B/E)=");
+            kernel_imprime(" estados(pronto/bloqueado/executando)=");
             kernel_imprime_dec(tabela[i].entradas_pronto);
             kernel_putc('/');
             kernel_imprime_dec(tabela[i].entradas_bloqueado);
             kernel_putc('/');
             kernel_imprime_dec(tabela[i].entradas_executando);
-            kernel_imprime(" tempo(P/B/E)=");
+            kernel_imprime(" tempo(pronto/bloqueado/executando)=");
             kernel_imprime_dec(tabela[i].tempo_pronto);
             kernel_putc('/');
             kernel_imprime_dec(tabela[i].tempo_bloqueado);
@@ -550,6 +549,9 @@ void entrada_leitor(void)
 
 void entrada_init(void)
 {
+#if TESTE_PREEMPCACAO
+    entrada_init_preempcao();
+#else
     int a;
     int b;
     int leitor;
@@ -565,4 +567,5 @@ void entrada_init(void)
     so_mata(leitor);
 #endif
     so_mata(-1);
+#endif
 }

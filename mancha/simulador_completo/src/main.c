@@ -12,6 +12,7 @@
 //   1         executa uma instrucao (ou atende uma interrupcao) e para
 //   C         continua a execucao (continua)
 //   P         para a execucao
+//   seta direita executa ate a proxima troca de processo e para
 //   R         reinicia a CPU (registradores em 0, refaz o boot do quadro 0)
 //   F         termina o simulador
 
@@ -30,6 +31,47 @@
 #define ALTURA_MINIMA 36
 #define LARGURA_MINIMA 90
 #define TAM_CMD 256
+
+static void pausa_simulador(bool *rodando, char *mensagem,
+                            size_t mensagem_tam, const char *motivo)
+{
+  *rodando = false;
+  snprintf(mensagem, mensagem_tam, "%s", motivo);
+}
+
+static int le_processo_atual(mem_t *mem, bool tem_simbolo, uint16_t endereco)
+{
+  uint16_t valor;
+  if (!tem_simbolo) return -2;
+  valor = mem_le_palavra(mem, endereco);
+  if (valor == 0xFFFF) return -1;
+  return (int)valor;
+}
+
+static void inicia_passo_processo(cpu_t *cpu, mem_t *mem,
+                                  bool tem_simbolo, uint16_t endereco,
+                                  bool *rodando, bool *passo_processo,
+                                  int *processo_referencia, int *elapsed_ms,
+                                  char *mensagem, size_t mensagem_tam)
+{
+  int processo;
+  if (cpu_parada(cpu)) {
+    snprintf(mensagem, mensagem_tam, "CPU parada, R reinicia");
+    return;
+  }
+
+  processo = le_processo_atual(mem, tem_simbolo, endereco);
+  *passo_processo = true;
+  *processo_referencia = processo;
+  *rodando = true;
+  *elapsed_ms = 0;
+  if (processo >= 0)
+    snprintf(mensagem, mensagem_tam,
+             "processo %d executando; seta direita avanca", processo);
+  else
+    snprintf(mensagem, mensagem_tam,
+             "executando ate a proxima troca de processo");
+}
 
 int main(int argc, char *argv[])
 {
@@ -70,10 +112,13 @@ int main(int argc, char *argv[])
 
   char erro[256];
   simbolo_t *simbolos = NULL;
+  bool tem_simbolo_atual = false;
+  uint16_t endereco_atual = 0;
   if (!obj_carrega(arquivo, mem, &simbolos, erro, sizeof(erro))) {
     fprintf(stderr, "erro ao carregar '%s': %s\n", arquivo, erro);
     return 1;
   }
+  endereco_atual = obj_busca_simbolo(simbolos, "_g_atual", &tem_simbolo_atual);
   obj_libera_simbolos(simbolos);
 
   cpu_liga(cpu);
@@ -88,8 +133,11 @@ int main(int argc, char *argv[])
   }
 
   bool rodando = false;
+  bool passo_processo = false;
+  int processo_referencia = -2;
   int velocidade = 5;
-  char mensagem[256] = "PARADO. Digite C para rodar, 1 para um passo, F para sair.";
+  char mensagem[256] =
+      "PARADO. C roda; seta direita executa ate o proximo processo.";
   char cmd[TAM_CMD] = "";
   int cmd_len = 0;
 
@@ -104,6 +152,15 @@ int main(int argc, char *argv[])
   while (!fim) {
     int c;
     while ((c = tela_le_tecla()) != ERR) {
+      if (c == KEY_RIGHT) {
+        inicia_passo_processo(cpu, mem, tem_simbolo_atual, endereco_atual,
+                              &rodando, &passo_processo, &processo_referencia,
+                              &elapsed_ms, mensagem, sizeof(mensagem));
+        cmd_len = 0;
+        cmd[0] = '\0';
+        continue;
+      }
+
       if (c == '\n' || c == '\r' || c == KEY_ENTER) {
         cmd[cmd_len] = '\0';
 
@@ -147,20 +204,24 @@ int main(int argc, char *argv[])
                 snprintf(mensagem, sizeof(mensagem), "CPU parada, R reinicia");
               } else {
                 rodando = true;
+                passo_processo = false;
                 elapsed_ms = 0;
                 snprintf(mensagem, sizeof(mensagem), "rodando...");
               }
               break;
 
             case 'P': case 'p':
-              rodando = false;
-              snprintf(mensagem, sizeof(mensagem), "parado pelo operador");
+              pausa_simulador(&rodando, mensagem, sizeof(mensagem),
+                              "parado pelo operador");
+              passo_processo = false;
               break;
 
             case 'R': case 'r':
               if (semear_relogio) disp_semeia_relogio(disp);
               cpu_reinicia(cpu);
               rodando = false;
+              passo_processo = false;
+              processo_referencia = -2;
               snprintf(mensagem, sizeof(mensagem), "CPU reiniciada (ip=%04X)", cpu_r(cpu, 7));
               break;
 
@@ -184,7 +245,25 @@ int main(int argc, char *argv[])
     }
 
     if (rodando && !cpu_parada(cpu)) {
-      if (velocidade == 0) {
+      if (passo_processo) {
+        for (int i = 0; i < 2000 && !cpu_parada(cpu); i++) {
+          cpu_executa_1(cpu);
+          if (le_processo_atual(mem, tem_simbolo_atual, endereco_atual) !=
+              processo_referencia) {
+            rodando = false;
+            processo_referencia =
+                le_processo_atual(mem, tem_simbolo_atual, endereco_atual);
+            if (processo_referencia >= 0)
+              snprintf(mensagem, sizeof(mensagem),
+                       "pausado: processo %d selecionado; seta direita avanca",
+                       processo_referencia);
+            else
+              snprintf(mensagem, sizeof(mensagem),
+                       "pausado: nenhum processo selecionado; seta direita avanca");
+            break;
+          }
+        }
+      } else if (velocidade == 0) {
         for (int i = 0; i < 2000 && !cpu_parada(cpu); i++) cpu_executa_1(cpu);
       } else {
         elapsed_ms += tick_ms;

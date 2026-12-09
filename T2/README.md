@@ -31,6 +31,12 @@ operador (`Etexto`) pode ser usada para acordar um processo bloqueado em
 | 3 | `SO_MATA_PROC` | mata PID ou `-1` para o próprio processo |
 | 4 | `SO_ESPERA_PROC` | espera a morte de um PID |
 
+## Escopo de E/S do T2
+
+O quantum atual é `3` interrupções de relógio. O T2 habilita somente as
+interrupções de console e relógio; a interrupção de disco e seu tratamento
+ficam reservados ao T3.
+
 ## Proteção da escrita no console
 
 Todo processo é retomado em modo usuário com `S=0` e `I=0` no registrador
@@ -41,6 +47,29 @@ interrupção 2. A saída autorizada usa `SO_ESCREVE`, que entra no kernel por
 Isso é uma proteção de acesso, não um bloqueio de espera: o console simulado
 mantém a saída sempre pronta, portanto `SO_ESCREVE` não precisa suspender o
 processo.
+
+## Teste automatizado
+
+No Windows PowerShell, execute na raiz do projeto:
+
+```powershell
+.\T2\teste_t2.ps1
+```
+
+O teste compila o T2 e verifica a proteção de E/S, a saída dos processos, o
+bloqueio de `SO_LE` sem entrada e o desbloqueio ao fornecer `x` ao console.
+
+Para testar especificamente a preempção por fim de quantum:
+
+```powershell
+mingw32-make -C T2 teste-preempcao
+& .\mancha\simulador_completo\bin\simulador_headless.exe `
+    T2\teste_preempcao.mob -n 2000000
+```
+
+O cenário cria três processos em C que executam laços longos sem bloquear.
+No relatório, `preempcoes` deve ser maior que zero no total e nos processos
+`pid=1`, `pid=2` e `pid=3`.
 
 ## Relação com as anotações e slides
 

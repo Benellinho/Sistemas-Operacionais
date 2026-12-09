@@ -1,0 +1,3 @@
+# Artefatos gerados somente pelo cenário de teste de preempção do T2.
+T2/kernel_teste_preempcao.asm
+T2/teste_preempcao.mob

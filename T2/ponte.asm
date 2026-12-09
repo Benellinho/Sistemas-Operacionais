@@ -7,7 +7,7 @@
         .pub    _f_copia, _f_mede_mudanca, _f_cria_processo
         .pub    _g_atual, _g_tabela, _g_tempo
         .pub    _f_kernel_halt, _f_kernel_putc
-        .pub    console_trampolim, disco_trampolim
+        .pub    console_trampolim
         .pub    _bios_panico_seg, _bios_panico_priv, _bios_panico_comum
         .pub    _bios_chamada_sistema, _bios_trata_relogio, bios_console_le
 
@@ -117,8 +117,6 @@ _kernel_inicio:
         ; Conta as interrupcoes externas antes de entregar o evento a BIOS.
         ld      r0, console_trampolim
         st      r0, (64)                 ; ip do quadro 8 (console)
-        ld      r0, disco_trampolim
-        st      r0, (72)                 ; ip do quadro 9 (disco)
 
         ; tabela_syscalls[0..4] = syscall_trampolim
         ld      r0, tabela_syscalls
@@ -137,7 +135,7 @@ instala_fim:
         shr     r1, 8
         outb    r1, (0x22)
         outb    r0, (0x23)
-        ld      r0, 7                  ; habilita console, disco e relogio
+        ld      r0, 5                  ; habilita console e relogio; disco fica para o T3
         outb    r0, (0x30)
         ld      r0, escalonador_trampolim
         st      r0, (retomada_escalonador)
@@ -154,10 +152,6 @@ instala_fim:
 console_trampolim:
         call    _f_registra_interrupcao_console
         jmp     _bios_trata_console
-
-disco_trampolim:
-        call    _f_registra_interrupcao_disco
-        jmp     _bios_trata_disco
 
 ; BIOS chega aqui com sp apontando para o quadro fixo.
 escalonador_trampolim:
