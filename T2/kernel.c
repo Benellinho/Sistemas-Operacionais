@@ -12,6 +12,11 @@
 #define QUANTUM 8
 #define LIMITE_USUARIO 0xD000
 #define ESCALONADOR_ROUND_ROBIN 1
+#define ESCALONADOR_PRIORIDADE 2
+#define ESCALONADOR_ATIVO ESCALONADOR_ROUND_ROBIN
+#define PRIORIDADE_ESCALA 1000
+#define PRIORIDADE_INICIAL 500
+#define DEMO_COM_LEITOR 1
 
 #define SO_LE 0
 #define SO_ESCREVE 1
@@ -41,6 +46,7 @@ struct Processo {
     int resposta_total;
     int respostas;
     int na_fila;
+    int prioridade;
 };
 
 struct Processo tabela[N_PROCESSOS];
@@ -50,6 +56,7 @@ int fila[N_PROCESSOS];
 int fila_inicio;
 int fila_fim;
 int fila_n;
+int fila_aux[N_PROCESSOS];
 int atual;
 int proximo_pid;
 int tempo;
@@ -60,6 +67,16 @@ int total_interrupcoes_console;
 int total_interrupcoes_disco;
 int tempo_ocioso;
 int quantum_restante;
+
+void registra_interrupcao_console(void)
+{
+    total_interrupcoes_console = total_interrupcoes_console + 1;
+}
+
+void registra_interrupcao_disco(void)
+{
+    total_interrupcoes_disco = total_interrupcoes_disco + 1;
+}
 
 void kernel_putc(int c);
 int kernel_console_disponivel(void);
@@ -140,6 +157,16 @@ int desenfileira(void)
     return -1;
 }
 
+void atualiza_prioridade(int p, int tempo_exec)
+{
+    int percentual;
+    if (p < 0 || p >= N_PROCESSOS || !tabela[p].usado) return;
+    if (tempo_exec < 0) tempo_exec = 0;
+    if (tempo_exec > QUANTUM) tempo_exec = QUANTUM;
+    percentual = (tempo_exec * PRIORIDADE_ESCALA) / QUANTUM;
+    tabela[p].prioridade = (tabela[p].prioridade + percentual) / 2;
+}
+
 int busca_pid(int pid)
 {
     int i;
@@ -178,6 +205,7 @@ int cria_processo(int entrada)
     tabela[p].resposta_total = 0;
     tabela[p].respostas = 0;
     tabela[p].na_fila = 0;
+    tabela[p].prioridade = PRIORIDADE_INICIAL;
     for (i = 0; i < 16; i = i + 1) tabela[p].quadro[i] = 0;
 
     tabela[p].quadro[6] = (int) &pilhas[p][64];
@@ -228,10 +256,15 @@ void carrega_idle(int *quadro)
     quadro[8] = 0xA000;
 }
 
+int desenfileira_prioridade(void);
+
 void seleciona(int *quadro)
 {
     int p;
-    p = desenfileira();
+    if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
+        p = desenfileira_prioridade();
+    else
+        p = desenfileira();
     if (p < 0) {
         atual = -1;
         carrega_idle(quadro);
@@ -243,7 +276,7 @@ void seleciona(int *quadro)
     copia(quadro, tabela[p].quadro);
 }
 
-/* Alternativa pedida no enunciado: menor média de uso ganha prioridade. */
+/* Escalonador por prioridade: menor uso médio do quantum vence. */
 int escolhe_prioridade(void)
 {
     int i;
@@ -252,12 +285,37 @@ int escolhe_prioridade(void)
     melhor = -1;
     melhor_prio = 32767;
     for (i = 0; i < N_PROCESSOS; i = i + 1)
-        if (tabela[i].usado && tabela[i].estado == PRONTO && tabela[i].respostas < 32767) {
-            if (tabela[i].tempo_executando < melhor_prio) {
+        if (tabela[i].usado && tabela[i].estado == PRONTO && tabela[i].na_fila) {
+            if (tabela[i].prioridade < melhor_prio) {
                 melhor = i;
-                melhor_prio = tabela[i].tempo_executando;
+                melhor_prio = tabela[i].prioridade;
             }
         }
+    return melhor;
+}
+
+int desenfileira_prioridade(void)
+{
+    int i;
+    int n;
+    int p;
+    int melhor;
+
+    melhor = escolhe_prioridade();
+    if (melhor < 0) {
+        while (desenfileira() >= 0) { }
+        return -1;
+    }
+
+    n = 0;
+    while (n < N_PROCESSOS) {
+        p = desenfileira();
+        if (p < 0) break;
+        fila_aux[n] = p;
+        n = n + 1;
+    }
+    for (i = 0; i < n; i = i + 1)
+        if (fila_aux[i] != melhor) enfileira(fila_aux[i]);
     return melhor;
 }
 
@@ -288,6 +346,8 @@ void escalonador(int *quadro)
             copia(quadro, tabela[atual].quadro);
             return;
         }
+        if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
+            atualiza_prioridade(atual, QUANTUM - quantum_restante);
         tabela[atual].preempcoes = tabela[atual].preempcoes + 1;
         total_preempcoes = total_preempcoes + 1;
         mede_mudanca(atual, PRONTO);
@@ -305,10 +365,18 @@ void imprime_relatorio(void)
     kernel_imprime_dec(total_criados);
     kernel_imprime("\nrelogio: ");
     kernel_imprime_dec(total_interrupcoes_relogio);
+    kernel_imprime("\ninterrupcoes(console/disco): ");
+    kernel_imprime_dec(total_interrupcoes_console);
+    kernel_putc('/');
+    kernel_imprime_dec(total_interrupcoes_disco);
     kernel_imprime("\nocios: ");
     kernel_imprime_dec(tempo_ocioso);
     kernel_imprime("\npreempcoes: ");
     kernel_imprime_dec(total_preempcoes);
+    if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
+        kernel_imprime("\nescalonador: prioridade");
+    else
+        kernel_imprime("\nescalonador: round-robin");
     kernel_imprime("\nprocessos:\n");
     for (i = 0; i < N_PROCESSOS; i = i + 1) {
         if (tabela[i].usado) {
@@ -335,6 +403,10 @@ void imprime_relatorio(void)
                 kernel_imprime(" resposta_media=");
                 kernel_imprime_dec(media);
             }
+            if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE) {
+                kernel_imprime(" prioridade_mil=");
+                kernel_imprime_dec(tabela[i].prioridade);
+            }
             kernel_putc('\n');
         }
     }
@@ -349,6 +421,7 @@ void inicializa(int *quadro_boot)
     fila_n = 0;
     atual = cria_processo((int) entrada_init);
     atual = busca_pid(atual);
+    desenfileira();
     mede_mudanca(atual, EXECUTANDO);
     quantum_restante = QUANTUM;
     copia(quadro_boot, tabela[atual].quadro);
@@ -369,6 +442,8 @@ int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
     if (numero == SO_LE) {
         if (kernel_console_disponivel()) retorno = kernel_console_le();
         else {
+            if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
+                atualiza_prioridade(atual, QUANTUM - quantum_restante);
             tabela[atual].bloqueio = BLOQUEIO_LEITURA;
             tabela[atual].quadro[0] = 0;
             mede_mudanca(atual, BLOQUEADO);
@@ -402,6 +477,8 @@ int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
         if (alvo < 0 || alvo == atual) retorno = -1;
         else if (tabela[alvo].estado == MORTO) retorno = 0;
         else {
+            if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
+                atualiza_prioridade(atual, QUANTUM - quantum_restante);
             tabela[atual].espera_pid = a1;
             tabela[atual].bloqueio = BLOQUEIO_ESPERA;
             tabela[atual].quadro[0] = 0;
@@ -459,9 +536,17 @@ void entrada_init(void)
 {
     int a;
     int b;
+    int leitor;
     a = so_cria(entrada_a);
     b = so_cria(entrada_b);
+#if DEMO_COM_LEITOR
+    leitor = so_cria(entrada_leitor);
+#endif
     so_espera(a);
     so_espera(b);
+#if DEMO_COM_LEITOR
+    /* Sem entrada, encerra o leitor bloqueado para permitir o relatorio. */
+    so_mata(leitor);
+#endif
     so_mata(-1);
 }
