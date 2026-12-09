@@ -31,6 +31,17 @@ operador (`Etexto`) pode ser usada para acordar um processo bloqueado em
 | 3 | `SO_MATA_PROC` | mata PID ou `-1` para o próprio processo |
 | 4 | `SO_ESPERA_PROC` | espera a morte de um PID |
 
+## Proteção da escrita no console
+
+Todo processo é retomado em modo usuário com `S=0` e `I=0` no registrador
+`sr`. Assim, uma tentativa de executar `out` ou `outb` diretamente causa a
+interrupção 2. A saída autorizada usa `SO_ESCREVE`, que entra no kernel por
+`trap 7`; somente o kernel executa a escrita na porta do console.
+
+Isso é uma proteção de acesso, não um bloqueio de espera: o console simulado
+mantém a saída sempre pronta, portanto `SO_ESCREVE` não precisa suspender o
+processo.
+
 ## Relação com as anotações e slides
 
 - `anotacoes.md`, capítulo **Processos e Threads**: a tabela guarda o

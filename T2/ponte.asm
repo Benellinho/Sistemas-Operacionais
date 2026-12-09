@@ -62,6 +62,8 @@ _f_so_espera:
         ret
 
 _f_kernel_putc:
+        ; Somente o kernel chama esta rotina, durante o atendimento de uma
+        ; syscall. Processos retomados com I=0 não podem executar outb direto.
         push    bp
         ld      bp, sp
         ld      r0, (bp+4)

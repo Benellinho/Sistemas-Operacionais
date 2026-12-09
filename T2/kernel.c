@@ -11,6 +11,8 @@
 #define BLOQUEIO_ESPERA 2
 #define QUANTUM 8
 #define LIMITE_USUARIO 0xD000
+#define SR_USUARIO_SEM_E_S 0x0000
+#define SR_SUPERVISOR_COM_E_S 0xA000
 #define ESCALONADOR_ROUND_ROBIN 1
 #define ESCALONADOR_PRIORIDADE 2
 #define ESCALONADOR_ATIVO ESCALONADOR_ROUND_ROBIN
@@ -218,7 +220,9 @@ int cria_processo(int entrada)
 
     tabela[p].quadro[6] = (int) &pilhas[p][64];
     tabela[p].quadro[7] = entrada;
-    tabela[p].quadro[8] = 0;             /* usuário, E/S desabilitada */
+    /* O processo só pode escrever no console pela SO_ESCREVE/trap 7.
+     * Com S=0 e I=0, um out/outb direto causa a interrupção 2. */
+    tabela[p].quadro[8] = SR_USUARIO_SEM_E_S;
     tabela[p].quadro[12] = 0;            /* cs */
     tabela[p].quadro[13] = LIMITE_USUARIO;
     tabela[p].quadro[14] = 0;            /* ds */
@@ -257,7 +261,7 @@ void carrega_idle(int *quadro)
     for (i = 0; i < 16; i = i + 1) quadro[i] = 0;
     quadro[6] = (int) &pilha_idle[32];
     quadro[7] = (int) so_idle;
-    quadro[8] = 0xA000;
+    quadro[8] = SR_SUPERVISOR_COM_E_S;
 }
 
 int desenfileira_prioridade(void);
@@ -470,6 +474,7 @@ int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
             return quadro[0];
         }
     } else if (numero == SO_ESCREVE) {
+        /* A saída é uma operação do kernel; o processo não acessa a porta. */
         kernel_putc(a1);
     } else if (numero == SO_CRIA_PROC) {
         retorno = cria_processo(a1);
