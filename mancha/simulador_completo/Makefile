@@ -19,6 +19,12 @@ MOB_EXEMPLOS = $(ASM_EXEMPLOS:.asm=.mob)
 
 MOB2BIN_SRC = $(SRC)/mob2bin.c $(COMUM)
 
+ifeq ($(OS),Windows_NT)
+MKDIR_BIN = if not exist $(BIN) mkdir $(BIN)
+else
+MKDIR_BIN = mkdir -p $(BIN)
+endif
+
 .PHONY: all simulador simulador_headless montador mob2bin exemplos clean
 
 all: simulador montador mob2bin exemplos
@@ -32,7 +38,7 @@ montador: $(BIN)/montador
 mob2bin: $(BIN)/mob2bin
 
 $(BIN):
-	if not exist $(BIN) mkdir $(BIN)
+	$(MKDIR_BIN)
 
 $(BIN)/simulador: $(SIM_SRC) $(wildcard $(SRC)/*.h) | $(BIN)
 	$(CC) $(CFLAGS) -o $@ $(SIM_SRC) $(LDLIBS_SIM)

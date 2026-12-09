@@ -19,22 +19,25 @@ int main(int argc, char **argv)
   const char *disco = NULL;
   const char *entrada = NULL;
   long limite = 2000000;
+  int semear_relogio = 0;
   int i;
 
   for (i = 1; i < argc; i++) {
     if (!strcmp(argv[i], "-D") && i + 1 < argc) disco = argv[++i];
     else if (!strcmp(argv[i], "-E") && i + 1 < argc) entrada = argv[++i];
     else if (!strcmp(argv[i], "-n") && i + 1 < argc) limite = atol(argv[++i]);
+    else if (!strcmp(argv[i], "-R")) semear_relogio = 1;
     else if (!programa) programa = argv[i];
   }
   if (!programa) {
-    fprintf(stderr, "uso: %s programa.mob [-D disco.img] [-E texto] [-n passos]\n", argv[0]);
+    fprintf(stderr, "uso: %s [-R] programa.mob [-D disco.img] [-E texto] [-n passos]\n", argv[0]);
     return 2;
   }
 
   mem_t *mem = mem_cria();
   disp_t *disp = disp_cria(mem);
   cpu_t *cpu = cpu_cria(mem, disp);
+  if (semear_relogio) disp_semeia_relogio(disp);
   char erro[256];
   simbolo_t *simbolos = NULL;
 

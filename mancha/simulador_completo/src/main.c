@@ -36,18 +36,21 @@ int main(int argc, char *argv[])
   const char *arquivo = NULL;
   const char *discos[DISCO_UNIDADES] = {0};
   int n_discos = 0;
+  bool semear_relogio = false;
 
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "-D") == 0 && i + 1 < argc) {
       if (n_discos < DISCO_UNIDADES) discos[n_discos++] = argv[++i];
       else i++;
+    } else if (strcmp(argv[i], "-R") == 0) {
+      semear_relogio = true;
     } else if (arquivo == NULL) {
       arquivo = argv[i];
     }
   }
 
   if (arquivo == NULL) {
-    fprintf(stderr, "uso: %s arquivo.mob [-D imagem_disco0] [-D imagem_disco1]\n", argv[0]);
+    fprintf(stderr, "uso: %s [-R] arquivo.mob [-D imagem_disco0] [-D imagem_disco1]\n", argv[0]);
     fprintf(stderr, "  (monte um .asm com o montador antes: ./bin/montador entrada.asm)\n");
     return 1;
   }
@@ -55,6 +58,7 @@ int main(int argc, char *argv[])
   mem_t *mem = mem_cria();
   disp_t *disp = disp_cria(mem);
   cpu_t *cpu = cpu_cria(mem, disp);
+  if (semear_relogio) disp_semeia_relogio(disp);
 
   for (int i = 0; i < n_discos; i++) {
     char erro[256];
@@ -154,6 +158,7 @@ int main(int argc, char *argv[])
               break;
 
             case 'R': case 'r':
+              if (semear_relogio) disp_semeia_relogio(disp);
               cpu_reinicia(cpu);
               rodando = false;
               snprintf(mensagem, sizeof(mensagem), "CPU reiniciada (ip=%04X)", cpu_r(cpu, 7));

@@ -49,6 +49,7 @@ typedef struct dispositivos disp_t;
 
 disp_t *disp_cria(mem_t *mem);
 void disp_destroi(disp_t *d);
+void disp_semeia_relogio(disp_t *d);
 
 // carrega (ou cria, se não existir) o arquivo de imagem de disco da unidade
 bool disp_monta_disco(disp_t *d, int unidade, const char *arquivo, char *erro, size_t erro_tam);

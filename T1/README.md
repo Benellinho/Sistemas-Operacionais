@@ -17,14 +17,15 @@ O resultado é `aleatorio.mob`. Para executar, use o simulador do Mancha em
 um terminal compatível com `ncurses`:
 
 ```text
-mancha/simulador_completo/bin/simulador T1/aleatorio.mob
+mancha/simulador_completo/bin/simulador -R T1/aleatorio.mob
 ```
 
 ## Ideia
 
-`mancha_in(0x20)` lê o contador do relógio simulado. Esse valor é misturado
-por um gerador congruente linear simples; assim, a semente depende do
-instante da execução e a sequência é determinística depois da semente.
+Com a opção `-R`, o simulador inicializa o contador do relógio com uma
+semente baseada no instante da execução. O programa lê os dois bytes do
+contador (`0x20` e `0x21`) e os mistura por um gerador congruente linear
+simples.
 
 ## Relação com o material
 

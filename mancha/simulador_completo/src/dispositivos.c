@@ -2,6 +2,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <time.h>
+
+#ifdef _WIN32
+#include <process.h>
+#define MANCHA_PID _getpid
+#else
+#include <unistd.h>
+#define MANCHA_PID getpid
+#endif
 
 #define DISCO_TICKS_OPERACAO 20
 #define DISCO_TAM_UNIDADE (DISCO_FACES * DISCO_TRILHAS * DISCO_SETORES * DISCO_TAM_SETOR)
@@ -63,6 +72,21 @@ void disp_destroi(disp_t *d)
     free(d->disco[u].dados);
   }
   free(d);
+}
+
+// Semeia o relogio para gerar valores diferentes no T1.
+void disp_semeia_relogio(disp_t *d)
+{
+  static unsigned long chamadas = 0;
+  unsigned long semente;
+
+  chamadas = chamadas + 1;
+  semente = (unsigned long)time(NULL);
+  semente = semente ^ ((unsigned long)clock() << 7);
+  semente = semente ^ (unsigned long)MANCHA_PID();
+  semente = semente ^ (unsigned long)(uintptr_t)d;
+  semente = semente ^ (chamadas * 40503UL);
+  d->rel_contador = (uint16_t)semente;
 }
 
 bool disp_monta_disco(disp_t *d, int unidade, const char *arquivo, char *erro, size_t erro_tam)

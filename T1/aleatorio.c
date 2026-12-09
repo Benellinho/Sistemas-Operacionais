@@ -12,7 +12,8 @@ int main(void)
 {
     int s;
 
-    s = mancha_in(0x20);       /* contador baixo do relógio */
+    /* O contador ocupa duas portas: 0x20 (alto) e 0x21 (baixo). */
+    s = mancha_in(0x20) * 256 + mancha_in(0x21);
     s = proximo_numero(s + 17);
 
     puts("Numero pseudoaleatorio:");
