@@ -32,21 +32,21 @@ _f_copia:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_5:
+_L61f547d8_5:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 16
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_8
+	jmpc lt, _L61f547d8_8
 	ld r0, 0
-	jmp _L23bd44e7_9
-_L23bd44e7_8:
+	jmp _L61f547d8_9
+_L61f547d8_8:
 	ld r0, 1
-_L23bd44e7_9:
+_L61f547d8_9:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_7
+	jmpc eq, _L61f547d8_7
 	ld r0, (bp+4)
 	push r0
 	ld r0, (bp+-2)
@@ -63,7 +63,7 @@ _L23bd44e7_9:
 	ld r0, (r1)
 	pop r1
 	st r0, (r1)
-_L23bd44e7_6:
+_L61f547d8_6:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -71,8 +71,8 @@ _L23bd44e7_6:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_5
-_L23bd44e7_7:
+	jmp _L61f547d8_5
+_L61f547d8_7:
 	ld sp, bp
 	pop bp
 	ret
@@ -83,7 +83,7 @@ _f_mede_mudanca:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -93,10 +93,10 @@ _f_mede_mudanca:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+62)
+	ld r0, (r1+60)
 	ld r1, r0
 	pop r0
 	sub r0, r1
@@ -107,25 +107,61 @@ _f_mede_mudanca:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_31
+	jmpc eq, _L61f547d8_31
 	ld r0, 0
-	jmp _L23bd44e7_32
-_L23bd44e7_31:
+	jmp _L61f547d8_32
+_L61f547d8_31:
 	ld r0, 1
-_L23bd44e7_32:
+_L61f547d8_32:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_33
+	jmpc eq, _L61f547d8_33
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, (r1+54)
+	push r0
+	ld r0, (bp+-4)
+	ld r1, r0
+	pop r0
+	add r0, r1
+	pop r1
+	st r0, (r1+54)
+_L61f547d8_33:
+	ld r0, (bp+-2)
+	push r0
+	ld r0, 2
+	ld r1, r0
+	pop r0
+	cmp r0, r1
+	jmpc eq, _L61f547d8_34
+	ld r0, 0
+	jmp _L61f547d8_35
+_L61f547d8_34:
+	ld r0, 1
+_L61f547d8_35:
+	cmp r0, 0
+	jmpc eq, _L61f547d8_36
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+56)
@@ -136,32 +172,32 @@ _L23bd44e7_32:
 	add r0, r1
 	pop r1
 	st r0, (r1+56)
-_L23bd44e7_33:
+_L61f547d8_36:
 	ld r0, (bp+-2)
 	push r0
-	ld r0, 2
+	ld r0, 3
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_34
+	jmpc eq, _L61f547d8_37
 	ld r0, 0
-	jmp _L23bd44e7_35
-_L23bd44e7_34:
+	jmp _L61f547d8_38
+_L61f547d8_37:
 	ld r0, 1
-_L23bd44e7_35:
+_L61f547d8_38:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_36
+	jmpc eq, _L61f547d8_39
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+58)
@@ -172,47 +208,11 @@ _L23bd44e7_35:
 	add r0, r1
 	pop r1
 	st r0, (r1+58)
-_L23bd44e7_36:
-	ld r0, (bp+-2)
-	push r0
-	ld r0, 3
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_37
-	ld r0, 0
-	jmp _L23bd44e7_38
-_L23bd44e7_37:
-	ld r0, 1
-_L23bd44e7_38:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_39
+_L61f547d8_39:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+4)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, (r1+60)
-	push r0
-	ld r0, (bp+-4)
-	ld r1, r0
-	pop r0
-	add r0, r1
-	pop r1
-	st r0, (r1+60)
-_L23bd44e7_39:
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -222,38 +222,84 @@ _L23bd44e7_39:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, (_g_tempo)
 	pop r1
-	st r0, (r1+62)
+	st r0, (r1+60)
 	ld r0, (bp+6)
 	push r0
 	ld r0, 1
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_40
+	jmpc eq, _L61f547d8_40
 	ld r0, 0
-	jmp _L23bd44e7_41
-_L23bd44e7_40:
+	jmp _L61f547d8_41
+_L61f547d8_40:
 	ld r0, 1
-_L23bd44e7_41:
+_L61f547d8_41:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_42
+	jmpc eq, _L61f547d8_42
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, (r1+48)
+	push r0
+	ld r0, 1
+	ld r1, r0
+	pop r0
+	add r0, r1
+	pop r1
+	st r0, (r1+48)
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, (_g_tempo)
+	pop r1
+	st r0, (r1+62)
+_L61f547d8_42:
+	ld r0, (bp+6)
+	push r0
+	ld r0, 2
+	ld r1, r0
+	pop r0
+	cmp r0, r1
+	jmpc eq, _L61f547d8_43
+	ld r0, 0
+	jmp _L61f547d8_44
+_L61f547d8_43:
+	ld r0, 1
+_L61f547d8_44:
+	cmp r0, 0
+	jmpc eq, _L61f547d8_45
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+50)
@@ -264,42 +310,32 @@ _L23bd44e7_41:
 	add r0, r1
 	pop r1
 	st r0, (r1+50)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+4)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, (_g_tempo)
-	pop r1
-	st r0, (r1+64)
-_L23bd44e7_42:
+_L61f547d8_45:
 	ld r0, (bp+6)
 	push r0
-	ld r0, 2
+	ld r0, 3
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_43
+	jmpc eq, _L61f547d8_46
 	ld r0, 0
-	jmp _L23bd44e7_44
-_L23bd44e7_43:
+	jmp _L61f547d8_47
+_L61f547d8_46:
 	ld r0, 1
-_L23bd44e7_44:
+_L61f547d8_47:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_45
+	jmpc eq, _L61f547d8_48
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+52)
@@ -310,70 +346,34 @@ _L23bd44e7_44:
 	add r0, r1
 	pop r1
 	st r0, (r1+52)
-_L23bd44e7_45:
-	ld r0, (bp+6)
-	push r0
-	ld r0, 3
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_46
-	ld r0, 0
-	jmp _L23bd44e7_47
-_L23bd44e7_46:
-	ld r0, 1
-_L23bd44e7_47:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_48
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+4)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+4)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, (r1+54)
-	push r0
-	ld r0, 1
-	ld r1, r0
-	pop r0
-	add r0, r1
-	pop r1
-	st r0, (r1+54)
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_49
+	jmpc eq, _L61f547d8_49
 	ld r0, 0
-	jmp _L23bd44e7_50
-_L23bd44e7_49:
+	jmp _L61f547d8_50
+_L61f547d8_49:
 	ld r0, 1
-_L23bd44e7_50:
+_L61f547d8_50:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_51
+	jmpc eq, _L61f547d8_51
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+66)
+	ld r0, (r1+64)
 	push r0
 	ld r0, (_g_tempo)
 	ld r1, r0
@@ -383,38 +383,38 @@ _L23bd44e7_50:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+64)
+	ld r0, (r1+62)
 	ld r1, r0
 	pop r0
 	sub r0, r1
 	pop r1
-	st r0, (r1+66)
+	st r0, (r1+64)
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+68)
+	ld r0, (r1+66)
 	push r0
 	ld r0, 1
 	ld r1, r0
 	pop r0
 	add r0, r1
 	pop r1
-	st r0, (r1+68)
-_L23bd44e7_51:
-_L23bd44e7_48:
+	st r0, (r1+66)
+_L61f547d8_51:
+_L61f547d8_48:
 	ld sp, bp
 	pop bp
 	ret
@@ -427,55 +427,55 @@ _f_enfileira:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_77
+	jmpc lt, _L61f547d8_77
 	ld r0, 0
-	jmp _L23bd44e7_78
-_L23bd44e7_77:
+	jmp _L61f547d8_78
+_L61f547d8_77:
 	ld r0, 1
-_L23bd44e7_78:
+_L61f547d8_78:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_76
+	jmpc ne, _L61f547d8_76
 	ld r0, (bp+4)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_79
+	jmpc ge, _L61f547d8_79
 	ld r0, 0
-	jmp _L23bd44e7_80
-_L23bd44e7_79:
+	jmp _L61f547d8_80
+_L61f547d8_79:
 	ld r0, 1
-_L23bd44e7_80:
+_L61f547d8_80:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_76
+	jmpc ne, _L61f547d8_76
 	ld r0, 0
-	jmp _L23bd44e7_75
-_L23bd44e7_76:
+	jmp _L61f547d8_75
+_L61f547d8_76:
 	ld r0, 1
-_L23bd44e7_75:
+_L61f547d8_75:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_74
+	jmpc ne, _L61f547d8_74
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+70)
+	ld r0, (r1+68)
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_74
+	jmpc ne, _L61f547d8_74
 	ld r0, 0
-	jmp _L23bd44e7_73
-_L23bd44e7_74:
+	jmp _L61f547d8_73
+_L61f547d8_74:
 	ld r0, 1
-_L23bd44e7_73:
+_L61f547d8_73:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_72
+	jmpc ne, _L61f547d8_72
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -484,43 +484,43 @@ _L23bd44e7_73:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ne, _L23bd44e7_81
+	jmpc ne, _L61f547d8_81
 	ld r0, 0
-	jmp _L23bd44e7_82
-_L23bd44e7_81:
+	jmp _L61f547d8_82
+_L61f547d8_81:
 	ld r0, 1
-_L23bd44e7_82:
+_L61f547d8_82:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_72
+	jmpc ne, _L61f547d8_72
 	ld r0, 0
-	jmp _L23bd44e7_71
-_L23bd44e7_72:
+	jmp _L61f547d8_71
+_L61f547d8_72:
 	ld r0, 1
-_L23bd44e7_71:
+_L61f547d8_71:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_83
+	jmpc eq, _L61f547d8_83
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_83:
+_L61f547d8_83:
 	ld r0, (_g_fila_n)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_84
+	jmpc ge, _L61f547d8_84
 	ld r0, 0
-	jmp _L23bd44e7_85
-_L23bd44e7_84:
+	jmp _L61f547d8_85
+_L61f547d8_84:
 	ld r0, 1
-_L23bd44e7_85:
+_L61f547d8_85:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_86
+	jmpc eq, _L61f547d8_86
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_86:
+_L61f547d8_86:
 	ld r0, _g_fila
 	push r0
 	ld r0, (_g_fila_fim)
@@ -544,17 +544,17 @@ _L23bd44e7_86:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_87
+	jmpc ge, _L61f547d8_87
 	ld r0, 0
-	jmp _L23bd44e7_88
-_L23bd44e7_87:
+	jmp _L61f547d8_88
+_L61f547d8_87:
 	ld r0, 1
-_L23bd44e7_88:
+_L61f547d8_88:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_89
+	jmpc eq, _L61f547d8_89
 	ld r0, 0
 	st r0, (_g_fila_fim)
-_L23bd44e7_89:
+_L61f547d8_89:
 	ld r0, (_g_fila_n)
 	push r0
 	ld r0, 1
@@ -565,13 +565,68 @@ _L23bd44e7_89:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, 1
 	pop r1
-	st r0, (r1+70)
+	st r0, (r1+68)
+	ld sp, bp
+	pop bp
+	ret
+_f_torna_pronto:
+	push bp
+	ld bp, sp
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, r1
+	add r0, 6
+	push r0
+	ld r0, 0
+	mul r0, 2
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, (bp+6)
+	pop r1
+	st r0, (r1)
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, 0
+	pop r1
+	st r0, (r1+40)
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+4)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, 1
+	xor r0, -1
+	add r0, 1
+	pop r1
+	st r0, (r1+38)
+	ld r0, 1
+	push r0
+	ld r0, (bp+4)
+	push r0
+	call _f_mede_mudanca
+	add sp, 4
+	ld r0, (bp+4)
+	push r0
+	call _f_enfileira
+	add sp, 2
 	ld sp, bp
 	pop bp
 	ret
@@ -579,21 +634,21 @@ _f_desenfileira:
 	push bp
 	ld bp, sp
 	sub sp, 2
-_L23bd44e7_102:
+_L61f547d8_102:
 	ld r0, (_g_fila_n)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc gt, _L23bd44e7_104
+	jmpc gt, _L61f547d8_104
 	ld r0, 0
-	jmp _L23bd44e7_105
-_L23bd44e7_104:
+	jmp _L61f547d8_105
+_L61f547d8_104:
 	ld r0, 1
-_L23bd44e7_105:
+_L61f547d8_105:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_103
+	jmpc eq, _L61f547d8_103
 	ld r0, _g_fila
 	push r0
 	ld r0, (_g_fila_inicio)
@@ -615,17 +670,17 @@ _L23bd44e7_105:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_106
+	jmpc ge, _L61f547d8_106
 	ld r0, 0
-	jmp _L23bd44e7_107
-_L23bd44e7_106:
+	jmp _L61f547d8_107
+_L61f547d8_106:
 	ld r0, 1
-_L23bd44e7_107:
+_L61f547d8_107:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_108
+	jmpc eq, _L61f547d8_108
 	ld r0, 0
 	st r0, (_g_fila_inicio)
-_L23bd44e7_108:
+_L61f547d8_108:
 	ld r0, (_g_fila_n)
 	push r0
 	ld r0, 1
@@ -636,16 +691,16 @@ _L23bd44e7_108:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+70)
+	ld r0, (r1+68)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_110
+	jmpc eq, _L61f547d8_110
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -654,48 +709,48 @@ _L23bd44e7_108:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_111
+	jmpc eq, _L61f547d8_111
 	ld r0, 0
-	jmp _L23bd44e7_112
-_L23bd44e7_111:
+	jmp _L61f547d8_112
+_L61f547d8_111:
 	ld r0, 1
-_L23bd44e7_112:
+_L61f547d8_112:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_110
+	jmpc eq, _L61f547d8_110
 	ld r0, 1
-	jmp _L23bd44e7_109
-_L23bd44e7_110:
+	jmp _L61f547d8_109
+_L61f547d8_110:
 	ld r0, 0
-_L23bd44e7_109:
+_L61f547d8_109:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_113
+	jmpc eq, _L61f547d8_113
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, 0
 	pop r1
-	st r0, (r1+70)
+	st r0, (r1+68)
 	ld r0, (bp+-2)
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_113:
+_L61f547d8_113:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, 0
 	pop r1
-	st r0, (r1+70)
-	jmp _L23bd44e7_102
-_L23bd44e7_103:
+	st r0, (r1+68)
+	jmp _L61f547d8_102
+_L61f547d8_103:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
@@ -715,96 +770,96 @@ _f_atualiza_prioridade:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_135
+	jmpc lt, _L61f547d8_135
 	ld r0, 0
-	jmp _L23bd44e7_136
-_L23bd44e7_135:
+	jmp _L61f547d8_136
+_L61f547d8_135:
 	ld r0, 1
-_L23bd44e7_136:
+_L61f547d8_136:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_134
+	jmpc ne, _L61f547d8_134
 	ld r0, (bp+4)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_137
+	jmpc ge, _L61f547d8_137
 	ld r0, 0
-	jmp _L23bd44e7_138
-_L23bd44e7_137:
+	jmp _L61f547d8_138
+_L61f547d8_137:
 	ld r0, 1
-_L23bd44e7_138:
+_L61f547d8_138:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_134
+	jmpc ne, _L61f547d8_134
 	ld r0, 0
-	jmp _L23bd44e7_133
-_L23bd44e7_134:
+	jmp _L61f547d8_133
+_L61f547d8_134:
 	ld r0, 1
-_L23bd44e7_133:
+_L61f547d8_133:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_132
+	jmpc ne, _L61f547d8_132
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_139
+	jmpc eq, _L61f547d8_139
 	ld r0, 0
-	jmp _L23bd44e7_140
-_L23bd44e7_139:
+	jmp _L61f547d8_140
+_L61f547d8_139:
 	ld r0, 1
-_L23bd44e7_140:
+_L61f547d8_140:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_132
+	jmpc ne, _L61f547d8_132
 	ld r0, 0
-	jmp _L23bd44e7_131
-_L23bd44e7_132:
+	jmp _L61f547d8_131
+_L61f547d8_132:
 	ld r0, 1
-_L23bd44e7_131:
+_L61f547d8_131:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_141
+	jmpc eq, _L61f547d8_141
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_141:
+_L61f547d8_141:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_142
+	jmpc lt, _L61f547d8_142
 	ld r0, 0
-	jmp _L23bd44e7_143
-_L23bd44e7_142:
+	jmp _L61f547d8_143
+_L61f547d8_142:
 	ld r0, 1
-_L23bd44e7_143:
+_L61f547d8_143:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_144
+	jmpc eq, _L61f547d8_144
 	ld r0, 0
 	st r0, (bp+6)
-_L23bd44e7_144:
+_L61f547d8_144:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc gt, _L23bd44e7_145
+	jmpc gt, _L61f547d8_145
 	ld r0, 0
-	jmp _L23bd44e7_146
-_L23bd44e7_145:
+	jmp _L61f547d8_146
+_L61f547d8_145:
 	ld r0, 1
-_L23bd44e7_146:
+_L61f547d8_146:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_147
+	jmpc eq, _L61f547d8_147
 	ld r0, 8
 	st r0, (bp+6)
-_L23bd44e7_147:
+_L61f547d8_147:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 1000
@@ -820,17 +875,17 @@ _L23bd44e7_147:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+72)
+	ld r0, (r1+70)
 	push r0
 	ld r0, (bp+-2)
 	ld r1, r0
@@ -842,7 +897,7 @@ _L23bd44e7_147:
 	pop r0
 	div r0, r1
 	pop r1
-	st r0, (r1+72)
+	st r0, (r1+70)
 	ld sp, bp
 	pop bp
 	ret
@@ -852,34 +907,34 @@ _f_busca_pid:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_158:
+_L61f547d8_158:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_161
+	jmpc lt, _L61f547d8_161
 	ld r0, 0
-	jmp _L23bd44e7_162
-_L23bd44e7_161:
+	jmp _L61f547d8_162
+_L61f547d8_161:
 	ld r0, 1
-_L23bd44e7_162:
+_L61f547d8_162:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_160
+	jmpc eq, _L61f547d8_160
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_164
+	jmpc eq, _L61f547d8_164
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+2)
@@ -888,27 +943,27 @@ _L23bd44e7_162:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_165
+	jmpc eq, _L61f547d8_165
 	ld r0, 0
-	jmp _L23bd44e7_166
-_L23bd44e7_165:
+	jmp _L61f547d8_166
+_L61f547d8_165:
 	ld r0, 1
-_L23bd44e7_166:
+_L61f547d8_166:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_164
+	jmpc eq, _L61f547d8_164
 	ld r0, 1
-	jmp _L23bd44e7_163
-_L23bd44e7_164:
+	jmp _L61f547d8_163
+_L61f547d8_164:
 	ld r0, 0
-_L23bd44e7_163:
+_L61f547d8_163:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_167
+	jmpc eq, _L61f547d8_167
 	ld r0, (bp+-2)
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_167:
-_L23bd44e7_159:
+_L61f547d8_167:
+_L61f547d8_159:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -916,8 +971,8 @@ _L23bd44e7_159:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_158
-_L23bd44e7_160:
+	jmp _L61f547d8_158
+_L61f547d8_160:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
@@ -933,41 +988,41 @@ _f_cria_processo:
 	sub sp, 4
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_188:
+_L61f547d8_188:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_191
+	jmpc lt, _L61f547d8_191
 	ld r0, 0
-	jmp _L23bd44e7_192
-_L23bd44e7_191:
+	jmp _L61f547d8_192
+_L61f547d8_191:
 	ld r0, 1
-_L23bd44e7_192:
+_L61f547d8_192:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_190
+	jmpc eq, _L61f547d8_190
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_195
+	jmpc eq, _L61f547d8_195
 	ld r0, 0
-	jmp _L23bd44e7_196
-_L23bd44e7_195:
+	jmp _L61f547d8_196
+_L61f547d8_195:
 	ld r0, 1
-_L23bd44e7_196:
+_L61f547d8_196:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_194
+	jmpc ne, _L61f547d8_194
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -976,24 +1031,24 @@ _L23bd44e7_196:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_197
+	jmpc eq, _L61f547d8_197
 	ld r0, 0
-	jmp _L23bd44e7_198
-_L23bd44e7_197:
+	jmp _L61f547d8_198
+_L61f547d8_197:
 	ld r0, 1
-_L23bd44e7_198:
+_L61f547d8_198:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_194
+	jmpc ne, _L61f547d8_194
 	ld r0, 0
-	jmp _L23bd44e7_193
-_L23bd44e7_194:
+	jmp _L61f547d8_193
+_L61f547d8_194:
 	ld r0, 1
-_L23bd44e7_193:
+_L61f547d8_193:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_199
-	jmp _L23bd44e7_190
-_L23bd44e7_199:
-_L23bd44e7_189:
+	jmpc eq, _L61f547d8_199
+	jmp _L61f547d8_190
+_L61f547d8_199:
+_L61f547d8_189:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -1001,33 +1056,33 @@ _L23bd44e7_189:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_188
-_L23bd44e7_190:
+	jmp _L61f547d8_188
+_L61f547d8_190:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_200
+	jmpc ge, _L61f547d8_200
 	ld r0, 0
-	jmp _L23bd44e7_201
-_L23bd44e7_200:
+	jmp _L61f547d8_201
+_L61f547d8_200:
 	ld r0, 1
-_L23bd44e7_201:
+_L61f547d8_201:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_202
+	jmpc eq, _L61f547d8_202
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_202:
+_L61f547d8_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1037,7 +1092,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1054,7 +1109,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1064,7 +1119,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1076,7 +1131,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1086,27 +1141,27 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1+42)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, (_g_tempo)
 	pop r1
+	st r0, (r1+42)
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+-2)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, 0
+	pop r1
 	st r0, (r1+44)
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1116,7 +1171,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1126,7 +1181,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1136,7 +1191,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1146,7 +1201,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1156,7 +1211,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1166,7 +1221,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1176,17 +1231,17 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
-	ld r0, 0
+	ld r0, (_g_tempo)
 	pop r1
 	st r0, (r1+60)
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1196,17 +1251,17 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
-	ld r0, (_g_tempo)
+	ld r0, 0
 	pop r1
 	st r0, (r1+64)
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1216,7 +1271,7 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
@@ -1226,44 +1281,34 @@ _L23bd44e7_202:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1+70)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, 500
 	pop r1
-	st r0, (r1+72)
+	st r0, (r1+70)
 	ld r0, 0
 	st r0, (bp+-4)
-_L23bd44e7_203:
+_L61f547d8_203:
 	ld r0, (bp+-4)
 	push r0
 	ld r0, 16
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_206
+	jmpc lt, _L61f547d8_206
 	ld r0, 0
-	jmp _L23bd44e7_207
-_L23bd44e7_206:
+	jmp _L61f547d8_207
+_L61f547d8_206:
 	ld r0, 1
-_L23bd44e7_207:
+_L61f547d8_207:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_205
+	jmpc eq, _L61f547d8_205
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1277,7 +1322,7 @@ _L23bd44e7_207:
 	ld r0, 0
 	pop r1
 	st r0, (r1)
-_L23bd44e7_204:
+_L61f547d8_204:
 	ld r0, (bp+-4)
 	push r0
 	ld r0, 1
@@ -1285,12 +1330,12 @@ _L23bd44e7_204:
 	pop r0
 	add r0, r1
 	st r0, (bp+-4)
-	jmp _L23bd44e7_203
-_L23bd44e7_205:
+	jmp _L61f547d8_203
+_L61f547d8_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1319,7 +1364,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1336,7 +1381,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1353,7 +1398,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1370,7 +1415,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1387,7 +1432,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1404,7 +1449,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1438,7 +1483,7 @@ _L23bd44e7_205:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+2)
@@ -1454,34 +1499,34 @@ _f_acorda_esperas:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_226:
+_L61f547d8_226:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_229
+	jmpc lt, _L61f547d8_229
 	ld r0, 0
-	jmp _L23bd44e7_230
-_L23bd44e7_229:
+	jmp _L61f547d8_230
+_L61f547d8_229:
 	ld r0, 1
-_L23bd44e7_230:
+_L61f547d8_230:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_228
+	jmpc eq, _L61f547d8_228
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_236
+	jmpc eq, _L61f547d8_236
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -1490,25 +1535,25 @@ _L23bd44e7_230:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_237
+	jmpc eq, _L61f547d8_237
 	ld r0, 0
-	jmp _L23bd44e7_238
-_L23bd44e7_237:
+	jmp _L61f547d8_238
+_L61f547d8_237:
 	ld r0, 1
-_L23bd44e7_238:
+_L61f547d8_238:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_236
+	jmpc eq, _L61f547d8_236
 	ld r0, 1
-	jmp _L23bd44e7_235
-_L23bd44e7_236:
+	jmp _L61f547d8_235
+_L61f547d8_236:
 	ld r0, 0
-_L23bd44e7_235:
+_L61f547d8_235:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_234
+	jmpc eq, _L61f547d8_234
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+40)
@@ -1517,25 +1562,25 @@ _L23bd44e7_235:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_239
+	jmpc eq, _L61f547d8_239
 	ld r0, 0
-	jmp _L23bd44e7_240
-_L23bd44e7_239:
+	jmp _L61f547d8_240
+_L61f547d8_239:
 	ld r0, 1
-_L23bd44e7_240:
+_L61f547d8_240:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_234
+	jmpc eq, _L61f547d8_234
 	ld r0, 1
-	jmp _L23bd44e7_233
-_L23bd44e7_234:
+	jmp _L61f547d8_233
+_L61f547d8_234:
 	ld r0, 0
-_L23bd44e7_233:
+_L61f547d8_233:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_232
+	jmpc eq, _L61f547d8_232
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+38)
@@ -1544,72 +1589,29 @@ _L23bd44e7_233:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_241
+	jmpc eq, _L61f547d8_241
 	ld r0, 0
-	jmp _L23bd44e7_242
-_L23bd44e7_241:
+	jmp _L61f547d8_242
+_L61f547d8_241:
 	ld r0, 1
-_L23bd44e7_242:
+_L61f547d8_242:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_232
+	jmpc eq, _L61f547d8_232
 	ld r0, 1
-	jmp _L23bd44e7_231
-_L23bd44e7_232:
+	jmp _L61f547d8_231
+_L61f547d8_232:
 	ld r0, 0
-_L23bd44e7_231:
+_L61f547d8_231:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_243
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, r1
-	add r0, 6
-	push r0
+	jmpc eq, _L61f547d8_243
 	ld r0, 0
-	mul r0, 2
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 1
-	xor r0, -1
-	add r0, 1
-	pop r1
-	st r0, (r1+38)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1+40)
-	ld r0, 1
 	push r0
 	ld r0, (bp+-2)
 	push r0
-	call _f_mede_mudanca
+	call _f_torna_pronto
 	add sp, 4
-	ld r0, (bp+-2)
-	push r0
-	call _f_enfileira
-	add sp, 2
-_L23bd44e7_243:
-_L23bd44e7_227:
+_L61f547d8_243:
+_L61f547d8_227:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -1617,8 +1619,8 @@ _L23bd44e7_227:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_226
-_L23bd44e7_228:
+	jmp _L61f547d8_226
+_L61f547d8_228:
 	ld sp, bp
 	pop bp
 	ret
@@ -1632,41 +1634,41 @@ _f_termina_processo:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_259
+	jmpc lt, _L61f547d8_259
 	ld r0, 0
-	jmp _L23bd44e7_260
-_L23bd44e7_259:
+	jmp _L61f547d8_260
+_L61f547d8_259:
 	ld r0, 1
-_L23bd44e7_260:
+_L61f547d8_260:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_258
+	jmpc ne, _L61f547d8_258
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_261
+	jmpc eq, _L61f547d8_261
 	ld r0, 0
-	jmp _L23bd44e7_262
-_L23bd44e7_261:
+	jmp _L61f547d8_262
+_L61f547d8_261:
 	ld r0, 1
-_L23bd44e7_262:
+_L61f547d8_262:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_258
+	jmpc ne, _L61f547d8_258
 	ld r0, 0
-	jmp _L23bd44e7_257
-_L23bd44e7_258:
+	jmp _L61f547d8_257
+_L61f547d8_258:
 	ld r0, 1
-_L23bd44e7_257:
+_L61f547d8_257:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_256
+	jmpc ne, _L61f547d8_256
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -1675,29 +1677,29 @@ _L23bd44e7_257:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_263
+	jmpc eq, _L61f547d8_263
 	ld r0, 0
-	jmp _L23bd44e7_264
-_L23bd44e7_263:
+	jmp _L61f547d8_264
+_L61f547d8_263:
 	ld r0, 1
-_L23bd44e7_264:
+_L61f547d8_264:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_256
+	jmpc ne, _L61f547d8_256
 	ld r0, 0
-	jmp _L23bd44e7_255
-_L23bd44e7_256:
+	jmp _L61f547d8_255
+_L61f547d8_256:
 	ld r0, 1
-_L23bd44e7_255:
+_L61f547d8_255:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_265
+	jmpc eq, _L61f547d8_265
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_265:
+_L61f547d8_265:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+2)
@@ -1705,13 +1707,13 @@ _L23bd44e7_265:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, (_g_tempo)
 	pop r1
-	st r0, (r1+46)
+	st r0, (r1+44)
 	ld r0, 4
 	push r0
 	ld r0, (bp+4)
@@ -1721,13 +1723,13 @@ _L23bd44e7_265:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+4)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, 0
 	pop r1
-	st r0, (r1+70)
+	st r0, (r1+68)
 	ld r0, (bp+-2)
 	push r0
 	call _f_acorda_esperas
@@ -1741,21 +1743,21 @@ _f_carrega_idle:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_271:
+_L61f547d8_271:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 16
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_274
+	jmpc lt, _L61f547d8_274
 	ld r0, 0
-	jmp _L23bd44e7_275
-_L23bd44e7_274:
+	jmp _L61f547d8_275
+_L61f547d8_274:
 	ld r0, 1
-_L23bd44e7_275:
+_L61f547d8_275:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_273
+	jmpc eq, _L61f547d8_273
 	ld r0, (bp+4)
 	push r0
 	ld r0, (bp+-2)
@@ -1766,7 +1768,7 @@ _L23bd44e7_275:
 	ld r0, 0
 	pop r1
 	st r0, (r1)
-_L23bd44e7_272:
+_L61f547d8_272:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -1774,8 +1776,8 @@ _L23bd44e7_272:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_271
-_L23bd44e7_273:
+	jmp _L61f547d8_271
+_L61f547d8_273:
 	ld r0, (bp+4)
 	push r0
 	ld r0, 6
@@ -1819,41 +1821,22 @@ _f_seleciona:
 	push bp
 	ld bp, sp
 	sub sp, 2
-	ld r0, 1
-	push r0
-	ld r0, 2
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_283
-	ld r0, 0
-	jmp _L23bd44e7_284
-_L23bd44e7_283:
-	ld r0, 1
-_L23bd44e7_284:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_285
-	call _f_desenfileira_prioridade
+	call _f_escolhe_proximo
 	st r0, (bp+-2)
-	jmp _L23bd44e7_286
-_L23bd44e7_285:
-	call _f_desenfileira
-	st r0, (bp+-2)
-_L23bd44e7_286:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_287
+	jmpc lt, _L61f547d8_279
 	ld r0, 0
-	jmp _L23bd44e7_288
-_L23bd44e7_287:
+	jmp _L61f547d8_280
+_L61f547d8_279:
 	ld r0, 1
-_L23bd44e7_288:
+_L61f547d8_280:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_289
+	jmpc eq, _L61f547d8_281
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
@@ -1865,7 +1848,7 @@ _L23bd44e7_288:
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_289:
+_L61f547d8_281:
 	ld r0, (bp+-2)
 	st r0, (_g_atual)
 	ld r0, 3
@@ -1879,7 +1862,7 @@ _L23bd44e7_289:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -1904,34 +1887,34 @@ _f_escolhe_prioridade:
 	st r0, (bp+-6)
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_305:
+_L61f547d8_297:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_308
+	jmpc lt, _L61f547d8_300
 	ld r0, 0
-	jmp _L23bd44e7_309
-_L23bd44e7_308:
+	jmp _L61f547d8_301
+_L61f547d8_300:
 	ld r0, 1
-_L23bd44e7_309:
+_L61f547d8_301:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_307
+	jmpc eq, _L61f547d8_299
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_313
+	jmpc eq, _L61f547d8_305
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -1940,70 +1923,70 @@ _L23bd44e7_309:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_314
+	jmpc eq, _L61f547d8_306
 	ld r0, 0
-	jmp _L23bd44e7_315
-_L23bd44e7_314:
+	jmp _L61f547d8_307
+_L61f547d8_306:
 	ld r0, 1
-_L23bd44e7_315:
+_L61f547d8_307:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_313
+	jmpc eq, _L61f547d8_305
 	ld r0, 1
-	jmp _L23bd44e7_312
-_L23bd44e7_313:
+	jmp _L61f547d8_304
+_L61f547d8_305:
 	ld r0, 0
-_L23bd44e7_312:
+_L61f547d8_304:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_311
+	jmpc eq, _L61f547d8_303
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, (r1+68)
+	cmp r0, 0
+	jmpc eq, _L61f547d8_303
+	ld r0, 1
+	jmp _L61f547d8_302
+_L61f547d8_303:
+	ld r0, 0
+_L61f547d8_302:
+	cmp r0, 0
+	jmpc eq, _L61f547d8_308
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+-2)
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+70)
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_311
-	ld r0, 1
-	jmp _L23bd44e7_310
-_L23bd44e7_311:
-	ld r0, 0
-_L23bd44e7_310:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_316
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, (r1+72)
 	push r0
 	ld r0, (bp+-6)
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_317
+	jmpc lt, _L61f547d8_309
 	ld r0, 0
-	jmp _L23bd44e7_318
-_L23bd44e7_317:
+	jmp _L61f547d8_310
+_L61f547d8_309:
 	ld r0, 1
-_L23bd44e7_318:
+_L61f547d8_310:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_319
+	jmpc eq, _L61f547d8_311
 	ld r0, (bp+-2)
 	st r0, (bp+-4)
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+72)
+	ld r0, (r1+70)
 	st r0, (bp+-6)
-_L23bd44e7_319:
-_L23bd44e7_316:
-_L23bd44e7_306:
+_L61f547d8_311:
+_L61f547d8_308:
+_L61f547d8_298:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -2011,8 +1994,8 @@ _L23bd44e7_306:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_305
-_L23bd44e7_307:
+	jmp _L61f547d8_297
+_L61f547d8_299:
 	ld r0, (bp+-4)
 	ld sp, bp
 	pop bp
@@ -2032,55 +2015,55 @@ _f_desenfileira_prioridade:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_342
+	jmpc lt, _L61f547d8_334
 	ld r0, 0
-	jmp _L23bd44e7_343
-_L23bd44e7_342:
+	jmp _L61f547d8_335
+_L61f547d8_334:
 	ld r0, 1
-_L23bd44e7_343:
+_L61f547d8_335:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_344
-_L23bd44e7_345:
+	jmpc eq, _L61f547d8_336
+_L61f547d8_337:
 	call _f_desenfileira
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_347
+	jmpc ge, _L61f547d8_339
 	ld r0, 0
-	jmp _L23bd44e7_348
-_L23bd44e7_347:
+	jmp _L61f547d8_340
+_L61f547d8_339:
 	ld r0, 1
-_L23bd44e7_348:
+_L61f547d8_340:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_346
-	jmp _L23bd44e7_345
-_L23bd44e7_346:
+	jmpc eq, _L61f547d8_338
+	jmp _L61f547d8_337
+_L61f547d8_338:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_344:
+_L61f547d8_336:
 	ld r0, 0
 	st r0, (bp+-4)
-_L23bd44e7_349:
+_L61f547d8_341:
 	ld r0, (bp+-4)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_351
+	jmpc lt, _L61f547d8_343
 	ld r0, 0
-	jmp _L23bd44e7_352
-_L23bd44e7_351:
+	jmp _L61f547d8_344
+_L61f547d8_343:
 	ld r0, 1
-_L23bd44e7_352:
+_L61f547d8_344:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_350
+	jmpc eq, _L61f547d8_342
 	call _f_desenfileira
 	st r0, (bp+-6)
 	ld r0, (bp+-6)
@@ -2089,16 +2072,16 @@ _L23bd44e7_352:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_353
+	jmpc lt, _L61f547d8_345
 	ld r0, 0
-	jmp _L23bd44e7_354
-_L23bd44e7_353:
+	jmp _L61f547d8_346
+_L61f547d8_345:
 	ld r0, 1
-_L23bd44e7_354:
+_L61f547d8_346:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_355
-	jmp _L23bd44e7_350
-_L23bd44e7_355:
+	jmpc eq, _L61f547d8_347
+	jmp _L61f547d8_342
+_L61f547d8_347:
 	ld r0, _g_fila_aux
 	push r0
 	ld r0, (bp+-4)
@@ -2116,25 +2099,25 @@ _L23bd44e7_355:
 	pop r0
 	add r0, r1
 	st r0, (bp+-4)
-	jmp _L23bd44e7_349
-_L23bd44e7_350:
+	jmp _L61f547d8_341
+_L61f547d8_342:
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_356:
+_L61f547d8_348:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, (bp+-4)
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_359
+	jmpc lt, _L61f547d8_351
 	ld r0, 0
-	jmp _L23bd44e7_360
-_L23bd44e7_359:
+	jmp _L61f547d8_352
+_L61f547d8_351:
 	ld r0, 1
-_L23bd44e7_360:
+_L61f547d8_352:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_358
+	jmpc eq, _L61f547d8_350
 	ld r0, _g_fila_aux
 	push r0
 	ld r0, (bp+-2)
@@ -2147,14 +2130,14 @@ _L23bd44e7_360:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ne, _L23bd44e7_361
+	jmpc ne, _L61f547d8_353
 	ld r0, 0
-	jmp _L23bd44e7_362
-_L23bd44e7_361:
+	jmp _L61f547d8_354
+_L61f547d8_353:
 	ld r0, 1
-_L23bd44e7_362:
+_L61f547d8_354:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_363
+	jmpc eq, _L61f547d8_355
 	ld r0, _g_fila_aux
 	push r0
 	ld r0, (bp+-2)
@@ -2165,8 +2148,8 @@ _L23bd44e7_362:
 	push r0
 	call _f_enfileira
 	add sp, 2
-_L23bd44e7_363:
-_L23bd44e7_357:
+_L61f547d8_355:
+_L61f547d8_349:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -2174,12 +2157,109 @@ _L23bd44e7_357:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_356
-_L23bd44e7_358:
+	jmp _L61f547d8_348
+_L61f547d8_350:
 	ld r0, (bp+-8)
 	ld sp, bp
 	pop bp
 	ret
+	ld sp, bp
+	pop bp
+	ret
+_f_escolhe_proximo:
+	push bp
+	ld bp, sp
+	ld r0, (_g_modo_prioridade)
+	cmp r0, 0
+	jmpc eq, _L61f547d8_357
+	call _f_desenfileira_prioridade
+	ld sp, bp
+	pop bp
+	ret
+_L61f547d8_357:
+	call _f_desenfileira
+	ld sp, bp
+	pop bp
+	ret
+	ld sp, bp
+	pop bp
+	ret
+_f_atualiza_prioridade_atual:
+	push bp
+	ld bp, sp
+	ld r0, (_g_modo_prioridade)
+	cmp r0, 0
+	jmpc eq, _L61f547d8_359
+	ld r0, 8
+	push r0
+	ld r0, (_g_quantum_restante)
+	ld r1, r0
+	pop r0
+	sub r0, r1
+	push r0
+	ld r0, (_g_atual)
+	push r0
+	call _f_atualiza_prioridade
+	add sp, 4
+_L61f547d8_359:
+	ld sp, bp
+	pop bp
+	ret
+_f_bloqueia_atual:
+	push bp
+	ld bp, sp
+	call _f_atualiza_prioridade_atual
+	ld r0, _g_tabela
+	push r0
+	ld r0, (_g_atual)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, (bp+4)
+	pop r1
+	st r0, (r1+40)
+	ld r0, _g_tabela
+	push r0
+	ld r0, (_g_atual)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, (bp+6)
+	pop r1
+	st r0, (r1+38)
+	ld r0, _g_tabela
+	push r0
+	ld r0, (_g_atual)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, r1
+	add r0, 6
+	push r0
+	ld r0, 0
+	mul r0, 2
+	pop r1
+	add r1, r0
+	push r1
+	ld r0, 0
+	pop r1
+	st r0, (r1)
+	ld r0, 2
+	push r0
+	ld r0, (_g_atual)
+	push r0
+	call _f_mede_mudanca
+	add sp, 4
+	ld r0, 1
+	xor r0, -1
+	add r0, 1
+	st r0, (_g_atual)
+	ld r0, (bp+8)
+	push r0
+	call _f_seleciona
+	add sp, 2
 	ld sp, bp
 	pop bp
 	ret
@@ -2207,14 +2287,14 @@ _f_escalonador:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_399
+	jmpc lt, _L61f547d8_392
 	ld r0, 0
-	jmp _L23bd44e7_400
-_L23bd44e7_399:
+	jmp _L61f547d8_393
+_L61f547d8_392:
 	ld r0, 1
-_L23bd44e7_400:
+_L61f547d8_393:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_401
+	jmpc eq, _L61f547d8_394
 	ld r0, (_g_tempo_ocioso)
 	push r0
 	ld r0, 1
@@ -2222,27 +2302,27 @@ _L23bd44e7_400:
 	pop r0
 	add r0, r1
 	st r0, (_g_tempo_ocioso)
-_L23bd44e7_401:
+_L61f547d8_394:
 	ld r0, (_g_atual)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_402
+	jmpc ge, _L61f547d8_395
 	ld r0, 0
-	jmp _L23bd44e7_403
-_L23bd44e7_402:
+	jmp _L61f547d8_396
+_L61f547d8_395:
 	ld r0, 1
-_L23bd44e7_403:
+_L61f547d8_396:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_404
+	jmpc eq, _L61f547d8_397
 	ld r0, (bp+4)
 	push r0
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -2250,37 +2330,37 @@ _L23bd44e7_403:
 	push r0
 	call _f_copia
 	add sp, 4
-_L23bd44e7_404:
+_L61f547d8_397:
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_405:
+_L61f547d8_398:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_408
+	jmpc lt, _L61f547d8_401
 	ld r0, 0
-	jmp _L23bd44e7_409
-_L23bd44e7_408:
+	jmp _L61f547d8_402
+_L61f547d8_401:
 	ld r0, 1
-_L23bd44e7_409:
+_L61f547d8_402:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_407
+	jmpc eq, _L61f547d8_400
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_415
+	jmpc eq, _L61f547d8_408
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -2289,25 +2369,25 @@ _L23bd44e7_409:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_416
+	jmpc eq, _L61f547d8_409
 	ld r0, 0
-	jmp _L23bd44e7_417
-_L23bd44e7_416:
+	jmp _L61f547d8_410
+_L61f547d8_409:
 	ld r0, 1
-_L23bd44e7_417:
+_L61f547d8_410:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_415
+	jmpc eq, _L61f547d8_408
 	ld r0, 1
-	jmp _L23bd44e7_414
-_L23bd44e7_415:
+	jmp _L61f547d8_407
+_L61f547d8_408:
 	ld r0, 0
-_L23bd44e7_414:
+_L61f547d8_407:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_413
+	jmpc eq, _L61f547d8_406
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+40)
@@ -2316,70 +2396,39 @@ _L23bd44e7_414:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_418
+	jmpc eq, _L61f547d8_411
 	ld r0, 0
-	jmp _L23bd44e7_419
-_L23bd44e7_418:
+	jmp _L61f547d8_412
+_L61f547d8_411:
 	ld r0, 1
-_L23bd44e7_419:
+_L61f547d8_412:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_413
+	jmpc eq, _L61f547d8_406
 	ld r0, 1
-	jmp _L23bd44e7_412
-_L23bd44e7_413:
+	jmp _L61f547d8_405
+_L61f547d8_406:
 	ld r0, 0
-_L23bd44e7_412:
+_L61f547d8_405:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_411
+	jmpc eq, _L61f547d8_404
 	call _f_kernel_console_disponivel
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_411
+	jmpc eq, _L61f547d8_404
 	ld r0, 1
-	jmp _L23bd44e7_410
-_L23bd44e7_411:
+	jmp _L61f547d8_403
+_L61f547d8_404:
 	ld r0, 0
-_L23bd44e7_410:
+_L61f547d8_403:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_420
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, r1
-	add r0, 6
-	push r0
-	ld r0, 0
-	mul r0, 2
-	pop r1
-	add r1, r0
-	push r1
+	jmpc eq, _L61f547d8_413
 	call _f_kernel_console_le
-	pop r1
-	st r0, (r1)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1+40)
-	ld r0, 1
 	push r0
 	ld r0, (bp+-2)
 	push r0
-	call _f_mede_mudanca
+	call _f_torna_pronto
 	add sp, 4
-	ld r0, (bp+-2)
-	push r0
-	call _f_enfileira
-	add sp, 2
-_L23bd44e7_420:
-_L23bd44e7_406:
+_L61f547d8_413:
+_L61f547d8_399:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -2387,26 +2436,26 @@ _L23bd44e7_406:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_405
-_L23bd44e7_407:
+	jmp _L61f547d8_398
+_L61f547d8_400:
 	ld r0, (_g_atual)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_423
+	jmpc ge, _L61f547d8_416
 	ld r0, 0
-	jmp _L23bd44e7_424
-_L23bd44e7_423:
+	jmp _L61f547d8_417
+_L61f547d8_416:
 	ld r0, 1
-_L23bd44e7_424:
+_L61f547d8_417:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_422
+	jmpc eq, _L61f547d8_415
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -2415,21 +2464,21 @@ _L23bd44e7_424:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_425
+	jmpc eq, _L61f547d8_418
 	ld r0, 0
-	jmp _L23bd44e7_426
-_L23bd44e7_425:
+	jmp _L61f547d8_419
+_L61f547d8_418:
 	ld r0, 1
-_L23bd44e7_426:
+_L61f547d8_419:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_422
+	jmpc eq, _L61f547d8_415
 	ld r0, 1
-	jmp _L23bd44e7_421
-_L23bd44e7_422:
+	jmp _L61f547d8_414
+_L61f547d8_415:
 	ld r0, 0
-_L23bd44e7_421:
+_L61f547d8_414:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_427
+	jmpc eq, _L61f547d8_420
 	ld r0, (_g_quantum_restante)
 	push r0
 	ld r0, 1
@@ -2443,18 +2492,18 @@ _L23bd44e7_421:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc gt, _L23bd44e7_428
+	jmpc gt, _L61f547d8_421
 	ld r0, 0
-	jmp _L23bd44e7_429
-_L23bd44e7_428:
+	jmp _L61f547d8_422
+_L61f547d8_421:
 	ld r0, 1
-_L23bd44e7_429:
+_L61f547d8_422:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_430
+	jmpc eq, _L61f547d8_423
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -2467,54 +2516,29 @@ _L23bd44e7_429:
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_430:
-	ld r0, 1
-	push r0
-	ld r0, 2
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_431
-	ld r0, 0
-	jmp _L23bd44e7_432
-_L23bd44e7_431:
-	ld r0, 1
-_L23bd44e7_432:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_433
-	ld r0, 8
-	push r0
-	ld r0, (_g_quantum_restante)
-	ld r1, r0
-	pop r0
-	sub r0, r1
-	push r0
-	ld r0, (_g_atual)
-	push r0
-	call _f_atualiza_prioridade
-	add sp, 4
-_L23bd44e7_433:
+_L61f547d8_423:
+	call _f_atualiza_prioridade_atual
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+48)
+	ld r0, (r1+46)
 	push r0
 	ld r0, 1
 	ld r1, r0
 	pop r0
 	add r0, r1
 	pop r1
-	st r0, (r1+48)
+	st r0, (r1+46)
 	ld r0, (_g_total_preempcoes)
 	push r0
 	ld r0, 1
@@ -2536,7 +2560,7 @@ _L23bd44e7_433:
 	xor r0, -1
 	add r0, 1
 	st r0, (_g_atual)
-_L23bd44e7_427:
+_L61f547d8_420:
 	ld r0, (bp+4)
 	push r0
 	call _f_seleciona
@@ -2548,7 +2572,7 @@ _f_imprime_relatorio:
 	push bp
 	ld bp, sp
 	sub sp, 4
-	ld r0, _str23bd44e7_15
+	ld r0, _str61f547d8_15
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
@@ -2556,7 +2580,7 @@ _f_imprime_relatorio:
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_16
+	ld r0, _str61f547d8_16
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
@@ -2564,7 +2588,7 @@ _f_imprime_relatorio:
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_17
+	ld r0, _str61f547d8_17
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
@@ -2580,7 +2604,7 @@ _f_imprime_relatorio:
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_18
+	ld r0, _str61f547d8_18
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
@@ -2588,7 +2612,7 @@ _f_imprime_relatorio:
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_19
+	ld r0, _str61f547d8_19
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
@@ -2596,122 +2620,125 @@ _f_imprime_relatorio:
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, 1
-	push r0
-	ld r0, 2
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_450
-	ld r0, 0
-	jmp _L23bd44e7_451
-_L23bd44e7_450:
-	ld r0, 1
-_L23bd44e7_451:
+	ld r0, (_g_modo_prioridade)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_452
-	ld r0, _str23bd44e7_20
+	jmpc eq, _L61f547d8_436
+	ld r0, _str61f547d8_20
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
-	jmp _L23bd44e7_453
-_L23bd44e7_452:
-	ld r0, _str23bd44e7_21
+	jmp _L61f547d8_437
+_L61f547d8_436:
+	ld r0, _str61f547d8_21
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
-_L23bd44e7_453:
-	ld r0, _str23bd44e7_22
+_L61f547d8_437:
+	ld r0, _str61f547d8_22
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_454:
+_L61f547d8_438:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_457
+	jmpc lt, _L61f547d8_441
 	ld r0, 0
-	jmp _L23bd44e7_458
-_L23bd44e7_457:
+	jmp _L61f547d8_442
+_L61f547d8_441:
 	ld r0, 1
-_L23bd44e7_458:
+_L61f547d8_442:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_456
+	jmpc eq, _L61f547d8_440
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_459
-	ld r0, _str23bd44e7_23
+	jmpc eq, _L61f547d8_443
+	ld r0, _str61f547d8_23
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+2)
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_24
+	ld r0, _str61f547d8_24
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+46)
+	ld r0, (r1+44)
 	push r0
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+44)
+	ld r0, (r1+42)
 	ld r1, r0
 	pop r0
 	sub r0, r1
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_25
+	ld r0, _str61f547d8_25
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, (r1+46)
+	push r0
+	call _f_kernel_imprime_dec
+	add sp, 2
+	ld r0, _str61f547d8_26
+	push r0
+	call _f_kernel_imprime
+	add sp, 2
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+-2)
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+48)
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, _str23bd44e7_26
+	ld r0, 47
 	push r0
-	call _f_kernel_imprime
+	call _f_kernel_putc
 	add sp, 2
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+50)
@@ -2725,10 +2752,24 @@ _L23bd44e7_458:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+52)
+	push r0
+	call _f_kernel_imprime_dec
+	add sp, 2
+	ld r0, _str61f547d8_27
+	push r0
+	call _f_kernel_imprime
+	add sp, 2
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+-2)
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, (r1+54)
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
@@ -2739,21 +2780,7 @@ _L23bd44e7_458:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, (r1+54)
-	push r0
-	call _f_kernel_imprime_dec
-	add sp, 2
-	ld r0, _str23bd44e7_27
-	push r0
-	call _f_kernel_imprime
-	add sp, 2
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+56)
@@ -2767,67 +2794,53 @@ _L23bd44e7_458:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+58)
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-	ld r0, 47
-	push r0
-	call _f_kernel_putc
-	add sp, 2
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+60)
-	push r0
-	call _f_kernel_imprime_dec
-	add sp, 2
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, (r1+68)
+	ld r0, (r1+66)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc gt, _L23bd44e7_460
+	jmpc gt, _L61f547d8_444
 	ld r0, 0
-	jmp _L23bd44e7_461
-_L23bd44e7_460:
+	jmp _L61f547d8_445
+_L61f547d8_444:
 	ld r0, 1
-_L23bd44e7_461:
+_L61f547d8_445:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_462
+	jmpc eq, _L61f547d8_446
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
+	pop r1
+	add r1, r0
+	ld r0, (r1+64)
+	push r0
+	ld r0, _g_tabela
+	push r0
+	ld r0, (bp+-2)
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+66)
-	push r0
-	ld r0, _g_tabela
-	push r0
-	ld r0, (bp+-2)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, (r1+68)
 	ld r1, r0
 	pop r0
 	div r0, r1
 	st r0, (bp+-4)
-	ld r0, _str23bd44e7_28
+	ld r0, _str61f547d8_28
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
@@ -2835,42 +2848,31 @@ _L23bd44e7_461:
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-_L23bd44e7_462:
-	ld r0, 1
-	push r0
-	ld r0, 2
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_463
-	ld r0, 0
-	jmp _L23bd44e7_464
-_L23bd44e7_463:
-	ld r0, 1
-_L23bd44e7_464:
+_L61f547d8_446:
+	ld r0, (_g_modo_prioridade)
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_465
-	ld r0, _str23bd44e7_29
+	jmpc eq, _L61f547d8_447
+	ld r0, _str61f547d8_29
 	push r0
 	call _f_kernel_imprime
 	add sp, 2
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
-	ld r0, (r1+72)
+	ld r0, (r1+70)
 	push r0
 	call _f_kernel_imprime_dec
 	add sp, 2
-_L23bd44e7_465:
+_L61f547d8_447:
 	ld r0, 10
 	push r0
 	call _f_kernel_putc
 	add sp, 2
-_L23bd44e7_459:
-_L23bd44e7_455:
+_L61f547d8_443:
+_L61f547d8_439:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -2878,8 +2880,8 @@ _L23bd44e7_455:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_454
-_L23bd44e7_456:
+	jmp _L61f547d8_438
+_L61f547d8_440:
 	ld sp, bp
 	pop bp
 	ret
@@ -2887,34 +2889,47 @@ _f_inicializa:
 	push bp
 	ld bp, sp
 	sub sp, 2
+	ld r0, 1
+	push r0
+	ld r0, 2
+	ld r1, r0
+	pop r0
+	cmp r0, r1
+	jmpc eq, _L61f547d8_455
+	ld r0, 0
+	jmp _L61f547d8_456
+_L61f547d8_455:
+	ld r0, 1
+_L61f547d8_456:
+	st r0, (_g_modo_prioridade)
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_471:
+_L61f547d8_457:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 8
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_474
+	jmpc lt, _L61f547d8_460
 	ld r0, 0
-	jmp _L23bd44e7_475
-_L23bd44e7_474:
+	jmp _L61f547d8_461
+_L61f547d8_460:
 	ld r0, 1
-_L23bd44e7_475:
+_L61f547d8_461:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_473
+	jmpc eq, _L61f547d8_459
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	push r1
 	ld r0, 0
 	pop r1
 	st r0, (r1)
-_L23bd44e7_472:
+_L61f547d8_458:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -2922,8 +2937,8 @@ _L23bd44e7_472:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_471
-_L23bd44e7_473:
+	jmp _L61f547d8_457
+_L61f547d8_459:
 	ld r0, 0
 	st r0, (_g_fila_inicio)
 	ld r0, 0
@@ -2952,7 +2967,7 @@ _L23bd44e7_473:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -2978,20 +2993,20 @@ _f_atende_syscall:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc ge, _L23bd44e7_533
+	jmpc ge, _L61f547d8_513
 	ld r0, 0
-	jmp _L23bd44e7_534
-_L23bd44e7_533:
+	jmp _L61f547d8_514
+_L61f547d8_513:
 	ld r0, 1
-_L23bd44e7_534:
+_L61f547d8_514:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_535
+	jmpc eq, _L61f547d8_515
 	ld r0, (bp+4)
 	push r0
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -2999,7 +3014,7 @@ _L23bd44e7_534:
 	push r0
 	call _f_copia
 	add sp, 4
-_L23bd44e7_535:
+_L61f547d8_515:
 	ld r0, 0
 	st r0, (bp+-4)
 	ld r0, (bp+6)
@@ -3008,88 +3023,31 @@ _L23bd44e7_535:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_536
+	jmpc eq, _L61f547d8_516
 	ld r0, 0
-	jmp _L23bd44e7_537
-_L23bd44e7_536:
+	jmp _L61f547d8_517
+_L61f547d8_516:
 	ld r0, 1
-_L23bd44e7_537:
+_L61f547d8_517:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_538
+	jmpc eq, _L61f547d8_518
 	call _f_kernel_console_disponivel
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_539
+	jmpc eq, _L61f547d8_519
 	call _f_kernel_console_le
 	st r0, (bp+-4)
-	jmp _L23bd44e7_540
-_L23bd44e7_539:
-	ld r0, 1
+	jmp _L61f547d8_520
+_L61f547d8_519:
+	ld r0, (bp+4)
 	push r0
-	ld r0, 2
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_541
-	ld r0, 0
-	jmp _L23bd44e7_542
-_L23bd44e7_541:
-	ld r0, 1
-_L23bd44e7_542:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_543
-	ld r0, 8
-	push r0
-	ld r0, (_g_quantum_restante)
-	ld r1, r0
-	pop r0
-	sub r0, r1
-	push r0
-	ld r0, (_g_atual)
-	push r0
-	call _f_atualiza_prioridade
-	add sp, 4
-_L23bd44e7_543:
-	ld r0, _g_tabela
-	push r0
-	ld r0, (_g_atual)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 1
-	pop r1
-	st r0, (r1+40)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (_g_atual)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, r1
-	add r0, 6
-	push r0
-	ld r0, 0
-	mul r0, 2
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1)
-	ld r0, 2
-	push r0
-	ld r0, (_g_atual)
-	push r0
-	call _f_mede_mudanca
-	add sp, 4
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
-	st r0, (_g_atual)
-	ld r0, (bp+4)
 	push r0
-	call _f_seleciona
-	add sp, 2
+	ld r0, 1
+	push r0
+	call _f_bloqueia_atual
+	add sp, 6
 	ld r0, (bp+4)
 	push r0
 	ld r0, 0
@@ -3100,64 +3058,64 @@ _L23bd44e7_543:
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_540:
-	jmp _L23bd44e7_544
-_L23bd44e7_538:
+_L61f547d8_520:
+	jmp _L61f547d8_521
+_L61f547d8_518:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 1
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_545
+	jmpc eq, _L61f547d8_522
 	ld r0, 0
-	jmp _L23bd44e7_546
-_L23bd44e7_545:
+	jmp _L61f547d8_523
+_L61f547d8_522:
 	ld r0, 1
-_L23bd44e7_546:
+_L61f547d8_523:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_547
+	jmpc eq, _L61f547d8_524
 	ld r0, (bp+8)
 	push r0
 	call _f_kernel_putc
 	add sp, 2
-	jmp _L23bd44e7_548
-_L23bd44e7_547:
+	jmp _L61f547d8_525
+_L61f547d8_524:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 2
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_549
+	jmpc eq, _L61f547d8_526
 	ld r0, 0
-	jmp _L23bd44e7_550
-_L23bd44e7_549:
+	jmp _L61f547d8_527
+_L61f547d8_526:
 	ld r0, 1
-_L23bd44e7_550:
+_L61f547d8_527:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_551
+	jmpc eq, _L61f547d8_528
 	ld r0, (bp+8)
 	push r0
 	call _f_cria_processo
 	add sp, 2
 	st r0, (bp+-4)
-	jmp _L23bd44e7_552
-_L23bd44e7_551:
+	jmp _L61f547d8_529
+_L61f547d8_528:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 3
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_553
+	jmpc eq, _L61f547d8_530
 	ld r0, 0
-	jmp _L23bd44e7_554
-_L23bd44e7_553:
+	jmp _L61f547d8_531
+_L61f547d8_530:
 	ld r0, 1
-_L23bd44e7_554:
+_L61f547d8_531:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_555
+	jmpc eq, _L61f547d8_532
 	ld r0, (bp+8)
 	st r0, (bp+-2)
 	ld r0, (bp+-2)
@@ -3166,44 +3124,44 @@ _L23bd44e7_554:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_556
+	jmpc lt, _L61f547d8_533
 	ld r0, 0
-	jmp _L23bd44e7_557
-_L23bd44e7_556:
+	jmp _L61f547d8_534
+_L61f547d8_533:
 	ld r0, 1
-_L23bd44e7_557:
+_L61f547d8_534:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_558
+	jmpc eq, _L61f547d8_535
 	ld r0, (_g_atual)
 	st r0, (bp+-6)
-	jmp _L23bd44e7_559
-_L23bd44e7_558:
+	jmp _L61f547d8_536
+_L61f547d8_535:
 	ld r0, (bp+-2)
 	push r0
 	call _f_busca_pid
 	add sp, 2
 	st r0, (bp+-6)
-_L23bd44e7_559:
+_L61f547d8_536:
 	ld r0, (bp+-6)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_560
+	jmpc lt, _L61f547d8_537
 	ld r0, 0
-	jmp _L23bd44e7_561
-_L23bd44e7_560:
+	jmp _L61f547d8_538
+_L61f547d8_537:
 	ld r0, 1
-_L23bd44e7_561:
+_L61f547d8_538:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_562
+	jmpc eq, _L61f547d8_539
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
 	st r0, (bp+-4)
-	jmp _L23bd44e7_563
-_L23bd44e7_562:
+	jmp _L61f547d8_540
+_L61f547d8_539:
 	ld r0, (bp+-6)
 	push r0
 	call _f_termina_processo
@@ -3214,31 +3172,31 @@ _L23bd44e7_562:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_564
+	jmpc eq, _L61f547d8_541
 	ld r0, 0
-	jmp _L23bd44e7_565
-_L23bd44e7_564:
+	jmp _L61f547d8_542
+_L61f547d8_541:
 	ld r0, 1
-_L23bd44e7_565:
+_L61f547d8_542:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_566
+	jmpc eq, _L61f547d8_543
 	ld r0, (bp+-6)
 	push r0
 	ld r0, 0
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_567
+	jmpc eq, _L61f547d8_544
 	ld r0, 0
-	jmp _L23bd44e7_568
-_L23bd44e7_567:
+	jmp _L61f547d8_545
+_L61f547d8_544:
 	ld r0, 1
-_L23bd44e7_568:
+_L61f547d8_545:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_569
+	jmpc eq, _L61f547d8_546
 	call _f_imprime_relatorio
 	call _f_kernel_halt
-_L23bd44e7_569:
+_L61f547d8_546:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
@@ -3257,24 +3215,24 @@ _L23bd44e7_569:
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_566:
-_L23bd44e7_563:
-	jmp _L23bd44e7_570
-_L23bd44e7_555:
+_L61f547d8_543:
+_L61f547d8_540:
+	jmp _L61f547d8_547
+_L61f547d8_532:
 	ld r0, (bp+6)
 	push r0
 	ld r0, 4
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_571
+	jmpc eq, _L61f547d8_548
 	ld r0, 0
-	jmp _L23bd44e7_572
-_L23bd44e7_571:
+	jmp _L61f547d8_549
+_L61f547d8_548:
 	ld r0, 1
-_L23bd44e7_572:
+_L61f547d8_549:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_573
+	jmpc eq, _L61f547d8_550
 	ld r0, (bp+8)
 	push r0
 	call _f_busca_pid
@@ -3286,45 +3244,45 @@ _L23bd44e7_572:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_576
+	jmpc lt, _L61f547d8_553
 	ld r0, 0
-	jmp _L23bd44e7_577
-_L23bd44e7_576:
+	jmp _L61f547d8_554
+_L61f547d8_553:
 	ld r0, 1
-_L23bd44e7_577:
+_L61f547d8_554:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_575
+	jmpc ne, _L61f547d8_552
 	ld r0, (bp+-2)
 	push r0
 	ld r0, (_g_atual)
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_578
+	jmpc eq, _L61f547d8_555
 	ld r0, 0
-	jmp _L23bd44e7_579
-_L23bd44e7_578:
+	jmp _L61f547d8_556
+_L61f547d8_555:
 	ld r0, 1
-_L23bd44e7_579:
+_L61f547d8_556:
 	cmp r0, 0
-	jmpc ne, _L23bd44e7_575
+	jmpc ne, _L61f547d8_552
 	ld r0, 0
-	jmp _L23bd44e7_574
-_L23bd44e7_575:
+	jmp _L61f547d8_551
+_L61f547d8_552:
 	ld r0, 1
-_L23bd44e7_574:
+_L61f547d8_551:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_580
+	jmpc eq, _L61f547d8_557
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
 	st r0, (bp+-4)
-	jmp _L23bd44e7_581
-_L23bd44e7_580:
+	jmp _L61f547d8_558
+_L61f547d8_557:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (bp+-2)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, (r1+4)
@@ -3333,95 +3291,26 @@ _L23bd44e7_580:
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc eq, _L23bd44e7_582
+	jmpc eq, _L61f547d8_559
 	ld r0, 0
-	jmp _L23bd44e7_583
-_L23bd44e7_582:
+	jmp _L61f547d8_560
+_L61f547d8_559:
 	ld r0, 1
-_L23bd44e7_583:
+_L61f547d8_560:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_584
+	jmpc eq, _L61f547d8_561
 	ld r0, 0
 	st r0, (bp+-4)
-	jmp _L23bd44e7_585
-_L23bd44e7_584:
-	ld r0, 1
-	push r0
-	ld r0, 2
-	ld r1, r0
-	pop r0
-	cmp r0, r1
-	jmpc eq, _L23bd44e7_586
-	ld r0, 0
-	jmp _L23bd44e7_587
-_L23bd44e7_586:
-	ld r0, 1
-_L23bd44e7_587:
-	cmp r0, 0
-	jmpc eq, _L23bd44e7_588
-	ld r0, 8
-	push r0
-	ld r0, (_g_quantum_restante)
-	ld r1, r0
-	pop r0
-	sub r0, r1
-	push r0
-	ld r0, (_g_atual)
-	push r0
-	call _f_atualiza_prioridade
-	add sp, 4
-_L23bd44e7_588:
-	ld r0, _g_tabela
-	push r0
-	ld r0, (_g_atual)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, (bp+8)
-	pop r1
-	st r0, (r1+38)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (_g_atual)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 2
-	pop r1
-	st r0, (r1+40)
-	ld r0, _g_tabela
-	push r0
-	ld r0, (_g_atual)
-	mul r0, 74
-	pop r1
-	add r1, r0
-	ld r0, r1
-	add r0, 6
-	push r0
-	ld r0, 0
-	mul r0, 2
-	pop r1
-	add r1, r0
-	push r1
-	ld r0, 0
-	pop r1
-	st r0, (r1)
-	ld r0, 2
-	push r0
-	ld r0, (_g_atual)
-	push r0
-	call _f_mede_mudanca
-	add sp, 4
-	ld r0, 1
-	xor r0, -1
-	add r0, 1
-	st r0, (_g_atual)
+	jmp _L61f547d8_562
+_L61f547d8_561:
 	ld r0, (bp+4)
 	push r0
-	call _f_seleciona
-	add sp, 2
+	ld r0, (bp+8)
+	push r0
+	ld r0, 2
+	push r0
+	call _f_bloqueia_atual
+	add sp, 6
 	ld r0, (bp+4)
 	push r0
 	ld r0, 0
@@ -3432,23 +3321,23 @@ _L23bd44e7_588:
 	ld sp, bp
 	pop bp
 	ret
-_L23bd44e7_585:
-_L23bd44e7_581:
-	jmp _L23bd44e7_589
-_L23bd44e7_573:
+_L61f547d8_562:
+_L61f547d8_558:
+	jmp _L61f547d8_563
+_L61f547d8_550:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
 	st r0, (bp+-4)
-_L23bd44e7_589:
-_L23bd44e7_570:
-_L23bd44e7_552:
-_L23bd44e7_548:
-_L23bd44e7_544:
+_L61f547d8_563:
+_L61f547d8_547:
+_L61f547d8_529:
+_L61f547d8_525:
+_L61f547d8_521:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -3465,7 +3354,7 @@ _L23bd44e7_544:
 	ld r0, _g_tabela
 	push r0
 	ld r0, (_g_atual)
-	mul r0, 74
+	mul r0, 72
 	pop r1
 	add r1, r0
 	ld r0, r1
@@ -3494,21 +3383,21 @@ _f_atraso:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_594:
+_L61f547d8_568:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 120
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_596
+	jmpc lt, _L61f547d8_570
 	ld r0, 0
-	jmp _L23bd44e7_597
-_L23bd44e7_596:
+	jmp _L61f547d8_571
+_L61f547d8_570:
 	ld r0, 1
-_L23bd44e7_597:
+_L61f547d8_571:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_595
+	jmpc eq, _L61f547d8_569
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -3516,8 +3405,8 @@ _L23bd44e7_597:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_594
-_L23bd44e7_595:
+	jmp _L61f547d8_568
+_L61f547d8_569:
 	ld sp, bp
 	pop bp
 	ret
@@ -3527,27 +3416,27 @@ _f_entrada_a:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_603:
+_L61f547d8_577:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 5
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_606
+	jmpc lt, _L61f547d8_580
 	ld r0, 0
-	jmp _L23bd44e7_607
-_L23bd44e7_606:
+	jmp _L61f547d8_581
+_L61f547d8_580:
 	ld r0, 1
-_L23bd44e7_607:
+_L61f547d8_581:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_605
+	jmpc eq, _L61f547d8_579
 	ld r0, 65
 	push r0
 	call _f_so_escreve
 	add sp, 2
 	call _f_atraso
-_L23bd44e7_604:
+_L61f547d8_578:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -3555,8 +3444,8 @@ _L23bd44e7_604:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_603
-_L23bd44e7_605:
+	jmp _L61f547d8_577
+_L61f547d8_579:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
@@ -3572,27 +3461,27 @@ _f_entrada_b:
 	sub sp, 2
 	ld r0, 0
 	st r0, (bp+-2)
-_L23bd44e7_613:
+_L61f547d8_587:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 5
 	ld r1, r0
 	pop r0
 	cmp r0, r1
-	jmpc lt, _L23bd44e7_616
+	jmpc lt, _L61f547d8_590
 	ld r0, 0
-	jmp _L23bd44e7_617
-_L23bd44e7_616:
+	jmp _L61f547d8_591
+_L61f547d8_590:
 	ld r0, 1
-_L23bd44e7_617:
+_L61f547d8_591:
 	cmp r0, 0
-	jmpc eq, _L23bd44e7_615
+	jmpc eq, _L61f547d8_589
 	ld r0, 66
 	push r0
 	call _f_so_escreve
 	add sp, 2
 	call _f_atraso
-_L23bd44e7_614:
+_L61f547d8_588:
 	ld r0, (bp+-2)
 	push r0
 	ld r0, 1
@@ -3600,8 +3489,8 @@ _L23bd44e7_614:
 	pop r0
 	add r0, r1
 	st r0, (bp+-2)
-	jmp _L23bd44e7_613
-_L23bd44e7_615:
+	jmp _L61f547d8_587
+_L61f547d8_589:
 	ld r0, 1
 	xor r0, -1
 	add r0, 1
@@ -3677,22 +3566,6 @@ _f_entrada_init:
 
 .data
 _g_tabela:
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
-	.db 0
 	.db 0
 	.db 0
 	.db 0
@@ -5405,6 +5278,9 @@ _g_fila_aux:
 _g_atual:
 	.db 0
 	.db 0
+_g_modo_prioridade:
+	.db 0
+	.db 0
 _g_proximo_pid:
 	.db 0
 	.db 0
@@ -5434,63 +5310,63 @@ _g_quantum_restante:
 	.db 0
 
 ; ----- literais de string -----
-_str23bd44e7_0:
+_str61f547d8_0:
 	.db 10, 61, 61, 61, 32, 84, 50, 58, 32, 109, 101, 116, 114, 105, 99, 97, 115, 32, 61, 61, 61, 10, 99, 114, 105, 97, 100, 97, 115, 58, 32, 0
-_str23bd44e7_1:
+_str61f547d8_1:
 	.db 10, 114, 101, 108, 111, 103, 105, 111, 58, 32, 0
-_str23bd44e7_2:
+_str61f547d8_2:
 	.db 10, 105, 110, 116, 101, 114, 114, 117, 112, 99, 111, 101, 115, 40, 99, 111, 110, 115, 111, 108, 101, 47, 100, 105, 115, 99, 111, 41, 58, 32, 0
-_str23bd44e7_3:
+_str61f547d8_3:
 	.db 10, 111, 99, 105, 111, 115, 58, 32, 0
-_str23bd44e7_4:
+_str61f547d8_4:
 	.db 10, 112, 114, 101, 101, 109, 112, 99, 111, 101, 115, 58, 32, 0
-_str23bd44e7_5:
+_str61f547d8_5:
 	.db 10, 101, 115, 99, 97, 108, 111, 110, 97, 100, 111, 114, 58, 32, 112, 114, 105, 111, 114, 105, 100, 97, 100, 101, 0
-_str23bd44e7_6:
+_str61f547d8_6:
 	.db 10, 101, 115, 99, 97, 108, 111, 110, 97, 100, 111, 114, 58, 32, 114, 111, 117, 110, 100, 45, 114, 111, 98, 105, 110, 0
-_str23bd44e7_7:
+_str61f547d8_7:
 	.db 10, 112, 114, 111, 99, 101, 115, 115, 111, 115, 58, 10, 0
-_str23bd44e7_8:
+_str61f547d8_8:
 	.db 112, 105, 100, 61, 0
-_str23bd44e7_9:
+_str61f547d8_9:
 	.db 32, 114, 101, 116, 111, 114, 110, 111, 61, 0
-_str23bd44e7_10:
+_str61f547d8_10:
 	.db 32, 112, 114, 101, 101, 109, 112, 99, 111, 101, 115, 61, 0
-_str23bd44e7_11:
+_str61f547d8_11:
 	.db 32, 101, 115, 116, 97, 100, 111, 115, 40, 80, 47, 66, 47, 69, 41, 61, 0
-_str23bd44e7_12:
+_str61f547d8_12:
 	.db 32, 116, 101, 109, 112, 111, 40, 80, 47, 66, 47, 69, 41, 61, 0
-_str23bd44e7_13:
+_str61f547d8_13:
 	.db 32, 114, 101, 115, 112, 111, 115, 116, 97, 95, 109, 101, 100, 105, 97, 61, 0
-_str23bd44e7_14:
+_str61f547d8_14:
 	.db 32, 112, 114, 105, 111, 114, 105, 100, 97, 100, 101, 95, 109, 105, 108, 61, 0
-_str23bd44e7_15:
+_str61f547d8_15:
 	.db 10, 61, 61, 61, 32, 84, 50, 58, 32, 109, 101, 116, 114, 105, 99, 97, 115, 32, 61, 61, 61, 10, 99, 114, 105, 97, 100, 97, 115, 58, 32, 0
-_str23bd44e7_16:
+_str61f547d8_16:
 	.db 10, 114, 101, 108, 111, 103, 105, 111, 58, 32, 0
-_str23bd44e7_17:
+_str61f547d8_17:
 	.db 10, 105, 110, 116, 101, 114, 114, 117, 112, 99, 111, 101, 115, 40, 99, 111, 110, 115, 111, 108, 101, 47, 100, 105, 115, 99, 111, 41, 58, 32, 0
-_str23bd44e7_18:
+_str61f547d8_18:
 	.db 10, 111, 99, 105, 111, 115, 58, 32, 0
-_str23bd44e7_19:
+_str61f547d8_19:
 	.db 10, 112, 114, 101, 101, 109, 112, 99, 111, 101, 115, 58, 32, 0
-_str23bd44e7_20:
+_str61f547d8_20:
 	.db 10, 101, 115, 99, 97, 108, 111, 110, 97, 100, 111, 114, 58, 32, 112, 114, 105, 111, 114, 105, 100, 97, 100, 101, 0
-_str23bd44e7_21:
+_str61f547d8_21:
 	.db 10, 101, 115, 99, 97, 108, 111, 110, 97, 100, 111, 114, 58, 32, 114, 111, 117, 110, 100, 45, 114, 111, 98, 105, 110, 0
-_str23bd44e7_22:
+_str61f547d8_22:
 	.db 10, 112, 114, 111, 99, 101, 115, 115, 111, 115, 58, 10, 0
-_str23bd44e7_23:
+_str61f547d8_23:
 	.db 112, 105, 100, 61, 0
-_str23bd44e7_24:
+_str61f547d8_24:
 	.db 32, 114, 101, 116, 111, 114, 110, 111, 61, 0
-_str23bd44e7_25:
+_str61f547d8_25:
 	.db 32, 112, 114, 101, 101, 109, 112, 99, 111, 101, 115, 61, 0
-_str23bd44e7_26:
+_str61f547d8_26:
 	.db 32, 101, 115, 116, 97, 100, 111, 115, 40, 80, 47, 66, 47, 69, 41, 61, 0
-_str23bd44e7_27:
+_str61f547d8_27:
 	.db 32, 116, 101, 109, 112, 111, 40, 80, 47, 66, 47, 69, 41, 61, 0
-_str23bd44e7_28:
+_str61f547d8_28:
 	.db 32, 114, 101, 115, 112, 111, 115, 116, 97, 95, 109, 101, 100, 105, 97, 61, 0
-_str23bd44e7_29:
+_str61f547d8_29:
 	.db 32, 112, 114, 105, 111, 114, 105, 100, 97, 100, 101, 95, 109, 105, 108, 61, 0

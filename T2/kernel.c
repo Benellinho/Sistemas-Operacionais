@@ -31,7 +31,6 @@ struct Processo {
     int quadro[16];
     int espera_pid;
     int bloqueio;
-    int pendencia;
     int criacao;
     int termino;
     int preempcoes;
@@ -58,6 +57,7 @@ int fila_fim;
 int fila_n;
 int fila_aux[N_PROCESSOS];
 int atual;
+int modo_prioridade;
 int proximo_pid;
 int tempo;
 int total_criados;
@@ -140,6 +140,15 @@ void enfileira(int p)
     tabela[p].na_fila = 1;
 }
 
+void torna_pronto(int p, int retorno)
+{
+    tabela[p].quadro[0] = retorno;
+    tabela[p].bloqueio = 0;
+    tabela[p].espera_pid = -1;
+    mede_mudanca(p, PRONTO);
+    enfileira(p);
+}
+
 int desenfileira(void)
 {
     int p;
@@ -190,7 +199,6 @@ int cria_processo(int entrada)
     tabela[p].estado = FILA_VAZIA;
     tabela[p].espera_pid = -1;
     tabela[p].bloqueio = 0;
-    tabela[p].pendencia = 0;
     tabela[p].criacao = tempo;
     tabela[p].termino = 0;
     tabela[p].preempcoes = 0;
@@ -227,11 +235,7 @@ void acorda_esperas(int pid)
     for (i = 0; i < N_PROCESSOS; i = i + 1) {
         if (tabela[i].usado && tabela[i].estado == BLOQUEADO &&
             tabela[i].bloqueio == BLOQUEIO_ESPERA && tabela[i].espera_pid == pid) {
-            tabela[i].quadro[0] = 0;
-            tabela[i].espera_pid = -1;
-            tabela[i].bloqueio = 0;
-            mede_mudanca(i, PRONTO);
-            enfileira(i);
+            torna_pronto(i, 0);
         }
     }
 }
@@ -257,14 +261,14 @@ void carrega_idle(int *quadro)
 }
 
 int desenfileira_prioridade(void);
+int escolhe_proximo(void);
+void atualiza_prioridade_atual(void);
+void bloqueia_atual(int tipo, int alvo, int *quadro);
 
 void seleciona(int *quadro)
 {
     int p;
-    if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
-        p = desenfileira_prioridade();
-    else
-        p = desenfileira();
+    p = escolhe_proximo();
     if (p < 0) {
         atual = -1;
         carrega_idle(quadro);
@@ -319,6 +323,29 @@ int desenfileira_prioridade(void)
     return melhor;
 }
 
+int escolhe_proximo(void)
+{
+    if (modo_prioridade) return desenfileira_prioridade();
+    return desenfileira();
+}
+
+void atualiza_prioridade_atual(void)
+{
+    if (modo_prioridade)
+        atualiza_prioridade(atual, QUANTUM - quantum_restante);
+}
+
+void bloqueia_atual(int tipo, int alvo, int *quadro)
+{
+    atualiza_prioridade_atual();
+    tabela[atual].bloqueio = tipo;
+    tabela[atual].espera_pid = alvo;
+    tabela[atual].quadro[0] = 0;
+    mede_mudanca(atual, BLOQUEADO);
+    atual = -1;
+    seleciona(quadro);
+}
+
 void escalonador(int *quadro)
 {
     int i;
@@ -333,10 +360,7 @@ void escalonador(int *quadro)
     for (i = 0; i < N_PROCESSOS; i = i + 1) {
         if (tabela[i].usado && tabela[i].estado == BLOQUEADO &&
             tabela[i].bloqueio == BLOQUEIO_LEITURA && kernel_console_disponivel()) {
-            tabela[i].quadro[0] = kernel_console_le();
-            tabela[i].bloqueio = 0;
-            mede_mudanca(i, PRONTO);
-            enfileira(i);
+            torna_pronto(i, kernel_console_le());
         }
     }
 
@@ -346,8 +370,7 @@ void escalonador(int *quadro)
             copia(quadro, tabela[atual].quadro);
             return;
         }
-        if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
-            atualiza_prioridade(atual, QUANTUM - quantum_restante);
+        atualiza_prioridade_atual();
         tabela[atual].preempcoes = tabela[atual].preempcoes + 1;
         total_preempcoes = total_preempcoes + 1;
         mede_mudanca(atual, PRONTO);
@@ -373,7 +396,7 @@ void imprime_relatorio(void)
     kernel_imprime_dec(tempo_ocioso);
     kernel_imprime("\npreempcoes: ");
     kernel_imprime_dec(total_preempcoes);
-    if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
+    if (modo_prioridade)
         kernel_imprime("\nescalonador: prioridade");
     else
         kernel_imprime("\nescalonador: round-robin");
@@ -403,7 +426,7 @@ void imprime_relatorio(void)
                 kernel_imprime(" resposta_media=");
                 kernel_imprime_dec(media);
             }
-            if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE) {
+            if (modo_prioridade) {
                 kernel_imprime(" prioridade_mil=");
                 kernel_imprime_dec(tabela[i].prioridade);
             }
@@ -415,6 +438,7 @@ void imprime_relatorio(void)
 void inicializa(int *quadro_boot)
 {
     int i;
+    modo_prioridade = (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE);
     for (i = 0; i < N_PROCESSOS; i = i + 1) tabela[i].usado = 0;
     fila_inicio = 0;
     fila_fim = 0;
@@ -442,13 +466,7 @@ int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
     if (numero == SO_LE) {
         if (kernel_console_disponivel()) retorno = kernel_console_le();
         else {
-            if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
-                atualiza_prioridade(atual, QUANTUM - quantum_restante);
-            tabela[atual].bloqueio = BLOQUEIO_LEITURA;
-            tabela[atual].quadro[0] = 0;
-            mede_mudanca(atual, BLOQUEADO);
-            atual = -1;
-            seleciona(quadro);
+            bloqueia_atual(BLOQUEIO_LEITURA, -1, quadro);
             return quadro[0];
         }
     } else if (numero == SO_ESCREVE) {
@@ -477,14 +495,7 @@ int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
         if (alvo < 0 || alvo == atual) retorno = -1;
         else if (tabela[alvo].estado == MORTO) retorno = 0;
         else {
-            if (ESCALONADOR_ATIVO == ESCALONADOR_PRIORIDADE)
-                atualiza_prioridade(atual, QUANTUM - quantum_restante);
-            tabela[atual].espera_pid = a1;
-            tabela[atual].bloqueio = BLOQUEIO_ESPERA;
-            tabela[atual].quadro[0] = 0;
-            mede_mudanca(atual, BLOQUEADO);
-            atual = -1;
-            seleciona(quadro);
+            bloqueia_atual(BLOQUEIO_ESPERA, a1, quadro);
             return quadro[0];
         }
     } else retorno = -1;
