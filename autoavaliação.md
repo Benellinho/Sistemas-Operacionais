@@ -1,0 +1,1 @@
+Acredito que mereço a nota 8,5. Sei que não fui o melhor aluno da turma, mas tentei fazer os trabalhos e procurei aprender os conceitos propostos da disciplina.
