@@ -192,23 +192,3 @@ total em relação ao Round Robin.
 - Parte III: Round Robin preemptivo, escalonador alternativo por prioridade e
   as métricas solicitadas foram implementados e exercitados nos cenários acima.
 
-## 7. Observações e limitações
-
-1. O relatório do kernel mede os tempos em tiques do relógio. O valor bruto em
-   instruções é fornecido separadamente pelo simulador headless; a conversão
-   não é exatamente uma simples multiplicação em toda a execução porque o
-   tratamento de interrupções também consome instruções.
-2. No T2 somente console e relógio são habilitados. O tratamento de disco não
-   faz parte deste trabalho e é reservado ao T3.
-3. A implementação do escalonador por prioridade usa aritmética inteira com
-   escala 1000, uma adaptação necessária ao C disponível no `mcc`.
-
-## 8. Conclusão
-
-O T2 transforma a execução de um único programa em um sistema multiprogramado
-com isolamento por segmentação, chamadas de sistema, bloqueio real de E/S,
-espera por término, preempção e coleta de métricas. Os testes realizados no
-simulador Mancha confirmam o funcionamento do Round Robin, o desbloqueio por
-entrada de console e a preempção de processos CPU-bound. A política por
-prioridade também está disponível para comparação e foi validada nos mesmos
-cenários.

@@ -177,31 +177,3 @@ mas não como validação integral da Parte I.
   envelhecimento, invalidação da página substituída, write-back e contagem de
   faltas por processo foram implementados e comparados.
 
-## 8. Observações e limitações
-
-1. O hardware do Mancha não preserva o endereço virtual de uma falta de dados.
-   O handler atual usa o `ip` salvo e verifica se a página calculada está no
-   intervalo de código; ele não faz a redecodificação da instrução para
-   recuperar o endereço do operando. Por isso o carregamento por demanda é
-   efetivamente restrito ao código, como previsto no escopo da especificação.
-2. A seleção de vítima considera apenas quadros de código (`tipo == 1`). As
-   páginas de dados permanecem residentes; consequentemente, o write-back
-   observado nos testes ocorre na liberação do processo, não durante uma
-   substituição ativa de uma página de dados modificada.
-3. O relatório emitido pelo kernel não imprime o contador bruto de instruções;
-   esse valor foi registrado do diagnóstico do simulador headless. O kernel
-   imprime faltas totais, preempções, limite de quadros, escritas de swap,
-   faltas por processo e tempo de retorno.
-4. O workload A/B é curto e não sofre preempção no quantum 8; a comparação de
-   substituição, portanto, mede principalmente o padrão de faltas causado pela
-   criação e término dos processos.
-
-## 9. Conclusão
-
-O T3 cria espaços virtuais independentes para os processos, carrega páginas
-de código sob demanda, protege páginas não mapeadas e mantém um gerenciador de
-quadros com FIFO e LRU aproximado. Nos testes do simulador Mancha, o limite de
-quatro quadros foi o menor que concluiu corretamente o workload; FIFO e LRU
-apresentaram o mesmo resultado para esse padrão de acessos, enquanto o limite
-de três quadros levou à falta de uma vítima utilizável e à não conclusão do
-processo inicial.
