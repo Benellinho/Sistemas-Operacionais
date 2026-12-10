@@ -25,27 +25,27 @@
 #define SO_ESPERA_PROC 4
 
 struct Processo {
-    int usado;
-    int pid;
-    int estado;
-    int quadro[16];
-    int espera_pid;
-    int bloqueio;
-    int criacao;
-    int termino;
-    int preempcoes;
-    int entradas_pronto;
-    int entradas_bloqueado;
-    int entradas_executando;
-    int tempo_pronto;
-    int tempo_bloqueado;
-    int tempo_executando;
-    int inicio_estado;
-    int inicio_espera;
-    int resposta_total;
-    int respostas;
-    int na_fila;
-    int prioridade;
+    int usado;                 // indica se a entrada da tabela esta ocupada
+    int pid;                   // identificador do processo
+    int estado;                // estado atual; alterado por mede_mudanca()
+    int quadro[16];            // registradores salvos do processo
+    int espera_pid;            // PID do processo que este processo aguarda
+    int bloqueio;              // motivo do bloqueio: leitura ou espera
+    int criacao;               // instante em que o processo foi criado
+    int termino;               // instante em que o processo terminou
+    int preempcoes;            // quantidade de vezes que perdeu a CPU
+    int entradas_pronto;       // vezes que entrou no estado pronto
+    int entradas_bloqueado;    // vezes que entrou no estado bloqueado
+    int entradas_executando;   // vezes que entrou no estado executando
+    int tempo_pronto;          // tempo acumulado pronto
+    int tempo_bloqueado;       // tempo acumulado bloqueado
+    int tempo_executando;      // tempo acumulado executando
+    int inicio_estado;         // instante de inicio do estado atual
+    int inicio_espera;         // instante em que iniciou uma espera
+    int resposta_total;        // soma dos tempos de resposta
+    int respostas;             // quantidade de respostas medidas
+    int na_fila;               // indica se esta na fila de processos prontos
+    int prioridade;            // prioridade usada pelo escalonador
 };
 
 struct Processo tabela[N_PROCESSOS];
@@ -67,6 +67,7 @@ int total_interrupcoes_console;
 int tempo_ocioso;
 int quantum_restante;
 
+/* Conta as interrupcoes geradas pelo console. */
 void registra_interrupcao_console(void)
 {
     total_interrupcoes_console = total_interrupcoes_console + 1;
@@ -82,12 +83,14 @@ void kernel_halt(void);
 void entrada_init(void);
 void so_idle(void);
 
+/* Copia um quadro completo de registradores. */
 void copia(int *destino, int *origem)
 {
     int i;
     for (i = 0; i < 16; i = i + 1) destino[i] = origem[i];
 }
 
+/* Atualiza o estado do processo e acumula suas metricas de tempo. */
 void mede_mudanca(int p, int novo)
 {
     int antigo;
@@ -115,6 +118,7 @@ void mede_mudanca(int p, int novo)
     }
 }
 
+/* Coloca um processo pronto no final da fila circular. */
 void enfileira(int p)
 {
     if (p < 0 || p >= N_PROCESSOS || tabela[p].na_fila || tabela[p].estado != PRONTO) return;
@@ -126,6 +130,7 @@ void enfileira(int p)
     tabela[p].na_fila = 1;
 }
 
+/* Desbloqueia um processo, define seu retorno e o coloca na fila. */
 void torna_pronto(int p, int retorno)
 {
     tabela[p].quadro[0] = retorno;
@@ -135,6 +140,7 @@ void torna_pronto(int p, int retorno)
     enfileira(p);
 }
 
+/* Retira e retorna o proximo processo pronto da fila. */
 int desenfileira(void)
 {
     int p;
@@ -152,6 +158,7 @@ int desenfileira(void)
     return -1;
 }
 
+/* Recalcula a prioridade com base no tempo usado da CPU. */
 void atualiza_prioridade(int p, int tempo_exec)
 {
     int percentual;
@@ -162,6 +169,7 @@ void atualiza_prioridade(int p, int tempo_exec)
     tabela[p].prioridade = (tabela[p].prioridade + percentual) / 2;
 }
 
+/* Procura na tabela o indice correspondente a um PID. */
 int busca_pid(int pid)
 {
     int i;
@@ -170,6 +178,7 @@ int busca_pid(int pid)
     return -1;
 }
 
+/* Cria e inicializa um novo processo. */
 int cria_processo(int entrada)
 {
     int p;
@@ -217,6 +226,7 @@ int cria_processo(int entrada)
     return tabela[p].pid;
 }
 
+/* Acorda os processos que estavam esperando por este PID. */
 void acorda_esperas(int pid)
 {
     int i;
@@ -228,6 +238,7 @@ void acorda_esperas(int pid)
     }
 }
 
+/* Marca um processo como morto e libera quem aguardava por ele. */
 void termina_processo(int p)
 {
     int pid;
@@ -239,6 +250,7 @@ void termina_processo(int p)
     acorda_esperas(pid);
 }
 
+/* Monta o contexto do processo ocioso, usado quando nao ha prontos. */
 void carrega_idle(int *quadro)
 {
     int i;
@@ -253,6 +265,7 @@ int escolhe_proximo(void);
 void atualiza_prioridade_atual(void);
 void bloqueia_atual(int tipo, int alvo, int *quadro);
 
+/* Escolhe o proximo processo e carrega seu contexto para a CPU. */
 void seleciona(int *quadro)
 {
     int p;
@@ -286,6 +299,7 @@ int escolhe_prioridade(void)
     return melhor;
 }
 
+/* Retira da fila o processo prioritario e reinsere os demais. */
 int desenfileira_prioridade(void)
 {
     int i;
@@ -311,18 +325,21 @@ int desenfileira_prioridade(void)
     return melhor;
 }
 
+/* Usa o escalonador configurado para escolher o proximo processo. */
 int escolhe_proximo(void)
 {
     if (modo_prioridade) return desenfileira_prioridade();
     return desenfileira();
 }
 
+/* Atualiza a prioridade do processo que estava executando. */
 void atualiza_prioridade_atual(void)
 {
     if (modo_prioridade)
         atualiza_prioridade(atual, QUANTUM - quantum_restante);
 }
 
+/* Bloqueia o processo atual e seleciona outro para executar. */
 void bloqueia_atual(int tipo, int alvo, int *quadro)
 {
     atualiza_prioridade_atual();
@@ -334,6 +351,7 @@ void bloqueia_atual(int tipo, int alvo, int *quadro)
     seleciona(quadro);
 }
 
+/* Trata o pulso do relogio, desbloqueios e preempcoes por quantum. */
 void escalonador(int *quadro)
 {
     int i;
@@ -368,6 +386,7 @@ void escalonador(int *quadro)
     seleciona(quadro);
 }
 
+/* Imprime as metricas gerais e individuais dos processos. */
 void imprime_relatorio(void)
 {
     int i;
@@ -421,6 +440,7 @@ void imprime_relatorio(void)
     }
 }
 
+/* Inicializa o kernel e coloca o processo inicial para executar. */
 void inicializa(int *quadro_boot)
 {
     int i;
@@ -437,6 +457,7 @@ void inicializa(int *quadro_boot)
     copia(quadro_boot, tabela[atual].quadro);
 }
 
+/* Despacha e executa uma chamada de sistema feita por um processo. */
 int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
 {
     int alvo;

@@ -23,31 +23,33 @@
 #define SO_MATA_PROC 3
 #define SO_ESPERA_PROC 4
 
+/* Descreve um processo e os recursos usados pela paginacao. */
 struct Processo {
-    int usado;
-    int pid;
-    int estado;
-    int quadro[16];
-    int *pt;
-    int setor;
-    int paginas_codigo;
-    int espera_pid;
-    int bloqueio;
-    int faltas;
-    int criacao;
-    int termino;
-    int preempcoes;
-    int na_fila;
+    int usado;                 // indica se a entrada esta ocupada
+    int pid;                   // identificador do processo
+    int estado;                // estado atual do processo
+    int quadro[16];            // contexto salvo da CPU
+    int *pt;                   // endereco da tabela de paginas
+    int setor;                 // setor inicial do programa no disco
+    int paginas_codigo;        // quantidade de paginas de codigo
+    int espera_pid;            // PID aguardado pelo processo
+    int bloqueio;              // motivo do bloqueio
+    int faltas;                // faltas de pagina do processo
+    int criacao;               // instante de criacao
+    int termino;               // instante de termino
+    int preempcoes;            // quantidade de preempcoes
+    int na_fila;               // indica se esta na fila de prontos
 };
 
+/* Descreve um quadro de memoria fisica ocupado por uma pagina. */
 struct Quadro {
-    int usado;
-    int numero;
-    int dono;
-    int pagina;
-    int tipo;
-    int ordem;
-    int idade;
+    int usado;                 // indica se o quadro esta ocupado
+    int numero;                // numero fisico do quadro
+    int dono;                  // processo que possui a pagina
+    int pagina;                // pagina armazenada no quadro
+    int tipo;                  // tipo da pagina: dados ou codigo
+    int ordem;                 // ordem de alocacao, usada pelo FIFO
+    int idade;                 // idade usada pela politica LRU
 };
 
 struct Processo tabela[N_PROCESSOS];
@@ -82,23 +84,27 @@ int so_cria(int programa);
 int so_mata(int pid);
 int so_espera(int pid);
 
+/* Copia o contexto completo de um processo. */
 void copia(int *d, int *o)
 {
     int i;
     for (i = 0; i < 16; i = i + 1) d[i] = o[i];
 }
 
+/* Zera uma tabela de paginas antes de usa-la. */
 void limpa_tabela(int *pt)
 {
     int i;
     for (i = 0; i < 256; i = i + 1) pt[i] = 0;
 }
 
+/* Converte o numero do quadro em um endereco de memoria. */
 int endereco_quadro(int q)
 {
     return q * PAGINA;
 }
 
+/* Retorna o setor de disco reservado para a pagina de dados do processo. */
 int setor_swap(int p)
 {
     /* Os setores 0..5 armazenam os tres binarios. Os setores 6..9 ficam
@@ -108,6 +114,7 @@ int setor_swap(int p)
 
 // se a página for do tipo 3, ela precisa ser salva pq foi modificada
 // existe uma área de swap pra isso
+/* Salva no swap uma pagina modificada antes de reutilizar seu quadro. */
 void salva_quadro_modificado(int i)
 {
     int p;
@@ -127,6 +134,7 @@ void salva_quadro_modificado(int i)
 }
 
 // fifo e lru
+/* Escolhe o quadro de codigo que sera substituido. */
 int escolhe_vitima(void)
 {
     int i;
@@ -142,6 +150,7 @@ int escolhe_vitima(void)
     return v;
 }
 
+/* Aloca um quadro livre ou substitui uma pagina existente. */
 int aloca_quadro(int dono, int pagina, int tipo)
 {
     int i;
@@ -165,6 +174,7 @@ int aloca_quadro(int dono, int pagina, int tipo)
     return i;
 }
 
+/* Libera todos os quadros pertencentes ao processo. */
 void libera_processo(int p)
 {
     int i;
@@ -175,6 +185,7 @@ void libera_processo(int p)
         }
 }
 
+/* Coloca um processo pronto no final da fila circular. */
 void enfileira(int p)
 {
     if (p < 0 || tabela[p].na_fila || tabela[p].estado != PRONTO) return;
@@ -186,6 +197,7 @@ void enfileira(int p)
     tabela[p].na_fila = 1;
 }
 
+/* Retira e retorna o proximo processo pronto da fila. */
 int desenfileira(void)
 {
     int p;
@@ -203,6 +215,7 @@ int desenfileira(void)
     return -1;
 }
 
+/* Procura na tabela o indice correspondente a um PID. */
 int busca_pid(int pid)
 {
     int i;
@@ -211,6 +224,7 @@ int busca_pid(int pid)
     return -1;
 }
 
+/* Verifica se ainda existe algum processo que nao terminou. */
 int tem_ativos(void)
 {
     int i;
@@ -219,11 +233,13 @@ int tem_ativos(void)
     return 0;
 }
 
+/* Altera o estado atual de um processo. */
 void muda_estado(int p, int estado)
 {
     tabela[p].estado = estado;
 }
 
+/* Desbloqueia um processo, define seu retorno e o coloca na fila. */
 void torna_pronto(int p, int retorno)
 {
     tabela[p].quadro[0] = retorno;
@@ -233,6 +249,7 @@ void torna_pronto(int p, int retorno)
     enfileira(p);
 }
 
+/* Prepara o contexto do processo ocioso. */
 void carrega_idle(int *q)
 {
     int i;
@@ -242,6 +259,7 @@ void carrega_idle(int *q)
     q[8] = 0xA000;
 }
 
+/* Escolhe o proximo processo e carrega seu contexto na CPU. */
 void seleciona(int *q)
 {
     int p;
@@ -260,6 +278,7 @@ void seleciona(int *q)
 // carrega só as páginas de dados pra não perder a instrução caso a página não esteja na memória
 // pq a CPU não informa o ip da istrução de dados
 // os quadros de código são caregados sob demanda
+/* Inicializa um processo, sua tabela de paginas e sua pagina de dados. */
 int cria_inicial(int p, int *pt, int setor)
 {
     int qdados;
@@ -294,6 +313,7 @@ int cria_inicial(int p, int *pt, int setor)
     return tabela[p].pid;
 }
 
+/* Carrega do disco uma pagina de codigo ausente na memoria. */
 void carrega_codigo(int p, int pagina)
 {
     int q;
@@ -309,6 +329,7 @@ void carrega_codigo(int p, int pagina)
     total_faltas = total_faltas + 1;
 }
 
+/* Carrega todas as paginas de codigo quando a demanda esta desativada. */
 void carrega_todas_paginas(int p)
 {
     int pagina;
@@ -317,6 +338,7 @@ void carrega_todas_paginas(int p)
         carrega_codigo(p, pagina);
 }
 
+/* Acorda os processos que aguardavam a finalizacao de um PID. */
 void acorda_esperas(int pid)
 {
     int i;
@@ -327,6 +349,7 @@ void acorda_esperas(int pid)
         }
 }
 
+/* Finaliza um processo, libera sua memoria e acorda seus dependentes. */
 void termina(int p)
 {
     int pid;
@@ -339,6 +362,7 @@ void termina(int p)
 }
 
 // LRU
+/* Atualiza as idades das paginas para a politica de substituicao LRU. */
 void atualiza_idades(void)
 {
     int i;
@@ -355,6 +379,7 @@ void atualiza_idades(void)
     }
 }
 
+/* Trata desbloqueios, passagem de tempo e preempcoes do escalonador. */
 void escalonador(int *q)
 {
     int i;
@@ -382,6 +407,7 @@ void escalonador(int *q)
     seleciona(q);
 }
 
+/* Bloqueia o processo atual e seleciona outro para executar. */
 void bloqueia_atual(int tipo, int alvo, int *q)
 {
     tabela[atual].espera_pid = alvo;
@@ -392,6 +418,7 @@ void bloqueia_atual(int tipo, int alvo, int *q)
     seleciona(q);
 }
 
+/* Trata uma falta de pagina causada pelo processo atual. */
 void trata_falta(int *q)
 {
     int pagina;
@@ -406,6 +433,7 @@ void trata_falta(int *q)
     if (tabela[atual].pt[pagina] == 0) carrega_codigo(atual, pagina);
 }
 
+/* Cria um processo a partir de um dos programas disponiveis no disco. */
 int cria_por_programa(int programa)
 {
     int p;
@@ -423,6 +451,7 @@ int cria_por_programa(int programa)
     return tabela[p].pid;
 }
 
+/* Imprime as metricas de paginacao, memoria e processos. */
 void imprime_relatorio(void)
 {
     int i;
@@ -447,6 +476,7 @@ void imprime_relatorio(void)
         }
 }
 
+/* Inicializa os quadros, processos, filas e o processo inicial. */
 void inicializa(int *boot, int *pt_a, int *pt_b, int *fim_estaticos)
 {
     int i;
@@ -474,6 +504,7 @@ void inicializa(int *boot, int *pt_a, int *pt_b, int *fim_estaticos)
     copia(boot, tabela[0].quadro);
 }
 
+/* Despacha e executa uma chamada de sistema do processo atual. */
 int atende_syscall(int *q, int numero, int a1, int a2, int a3, int a4)
 {
     int p;
