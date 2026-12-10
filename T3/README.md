@@ -18,6 +18,12 @@ imagem do disco:
 mancha/simulador_completo/bin/simulador T3/t3.mob -D T3/disco.img
 ```
 
+Os setores 0–5 da imagem armazenam os binários do controlador, do processo A e
+do processo B. Os setores 6–9 formam a área de write-back: cada processo possui
+um setor reservado para sua página de dados/pilha. Quando essa página está
+modificada, o kernel a grava no setor correspondente antes de liberar o quadro
+físico.
+
 ## Configurações para o relatório
 
 Em `kernel.c`:
@@ -26,8 +32,8 @@ Em `kernel.c`:
 - `CARREGAMENTO_DEMANDA = 0`: Parte I, código carregado na criação;
 - `POLITICA_FIFO = 1`: FIFO;
 - `POLITICA_FIFO = 0`: LRU aproximado por envelhecimento;
-- `MAX_QUADROS_USUARIO`: limite artificial de quadros para comparar faltas e
-  tempo de execução.
+- `N_QUADROS`: limite artificial de quadros para comparar faltas e tempo de
+  execução.
 
 As páginas de dados continuam residentes, como determina o enunciado, pois
 o Mancha não informa ao SO o endereço virtual de uma falta de dados. Somente

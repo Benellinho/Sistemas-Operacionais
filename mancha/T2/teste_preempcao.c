@@ -1,8 +1,8 @@
 /*
  * Cenario de teste do escalonador do T2.
  *
- * Este arquivo e incluido pelo kernel de teste, gerado a partir de
- * kernel_teste_preempcao.c. Cada processo consome CPU por tempo suficiente
+ * Este arquivo e compilado separadamente e montado com o kernel. Cada
+ * processo consome CPU por tempo suficiente
  * para atravessar varios quantuns sem bloquear em E/S.
  */
 
@@ -41,7 +41,7 @@ void processo_cpu_c(void)
     so_mata(-1);
 }
 
-void entrada_init_preempcao(void)
+void entrada_init(void)
 {
     int a;
     int b;

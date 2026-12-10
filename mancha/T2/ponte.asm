@@ -3,7 +3,7 @@
         .equ    TICKS_POR_FATIA = 4000
         .pub    _kernel_inicio, escalonador_trampolim, syscall_trampolim
         .pub    _f_escalonador, _f_inicializa, _f_atende_syscall
-        .pub    _f_entrada_init, _f_entrada_a, _f_entrada_b
+        .pub    _f_entrada_init
         .pub    _f_copia, _f_mede_mudanca, _f_cria_processo
         .pub    _g_atual, _g_tabela, _g_tempo
         .pub    _f_kernel_halt, _f_kernel_putc

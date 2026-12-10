@@ -5,6 +5,8 @@
 #define N_QUADROS 8
 #define PAGINA 512
 #define MAX_CODIGO 2
+#define PAGINA_DADOS 128
+#define SETOR_SWAP 6
 #define CARREGAMENTO_DEMANDA 1
 #define POLITICA_FIFO 1
 #define PRONTO 1
@@ -50,7 +52,7 @@ struct Quadro {
 
 struct Processo tabela[N_PROCESSOS];
 struct Quadro quadros[N_QUADROS];
-int tabelas_extra[2][256];
+int tabelas_extra[3][256];
 int fila[N_PROCESSOS];
 int fila_inicio;
 int fila_fim;
@@ -60,9 +62,9 @@ int proximo_pid;
 int tempo;
 int ordem_quadro;
 int quantum_restante;
-int total_criados;
 int total_faltas;
 int total_preempcoes;
+int total_escritas_swap;
 int base_quadro;
 
 void kernel_putc(int c);
@@ -71,6 +73,7 @@ int kernel_console_le(void);
 void kernel_imprime(char *s);
 void kernel_imprime_dec(int n);
 void kernel_disco_le(int setor, int destino);
+void kernel_disco_escreve(int setor, int origem);
 void kernel_halt(void);
 void so_idle(void);
 int so_escreve(int c);
@@ -78,8 +81,6 @@ int so_le(void);
 int so_cria(int programa);
 int so_mata(int pid);
 int so_espera(int pid);
-void processo_a(void);
-void processo_b(void);
 
 void copia(int *d, int *o)
 {
@@ -96,6 +97,31 @@ void limpa_tabela(int *pt)
 int endereco_quadro(int q)
 {
     return q * PAGINA;
+}
+
+int setor_swap(int p)
+{
+    /* Os setores 0..5 armazenam os tres binarios. Os setores 6..9 ficam
+       reservados para a pagina fixa de dados/pilha de cada processo. */
+    return SETOR_SWAP + p;
+}
+
+void salva_quadro_modificado(int i)
+{
+    int p;
+    int pagina;
+    int tipo;
+
+    if (!quadros[i].usado) return;
+    p = quadros[i].dono;
+    pagina = quadros[i].pagina;
+    if (p < 0 || p >= N_PROCESSOS || pagina < PAGINA_DADOS) return;
+
+    tipo = (tabela[p].pt[pagina] >> 14) & 3;
+    if (tipo == 3) {
+        kernel_disco_escreve(setor_swap(p), endereco_quadro(quadros[i].numero));
+        total_escritas_swap = total_escritas_swap + 1;
+    }
 }
 
 int escolhe_vitima(void)
@@ -122,6 +148,7 @@ int aloca_quadro(int dono, int pagina, int tipo)
     if (i >= N_QUADROS) {
         v = escolhe_vitima();
         if (v < 0) return -1;
+        salva_quadro_modificado(v);
         tabela[quadros[v].dono].pt[quadros[v].pagina] = 0;
         i = v;
     }
@@ -139,7 +166,10 @@ void libera_processo(int p)
 {
     int i;
     for (i = 0; i < N_QUADROS; i = i + 1)
-        if (quadros[i].usado && quadros[i].dono == p) quadros[i].usado = 0;
+        if (quadros[i].usado && quadros[i].dono == p) {
+            salva_quadro_modificado(i);
+            quadros[i].usado = 0;
+        }
 }
 
 void enfileira(int p)
@@ -191,6 +221,15 @@ void muda_estado(int p, int estado)
     tabela[p].estado = estado;
 }
 
+void torna_pronto(int p, int retorno)
+{
+    tabela[p].quadro[0] = retorno;
+    tabela[p].bloqueio = 0;
+    tabela[p].espera_pid = -1;
+    muda_estado(p, PRONTO);
+    enfileira(p);
+}
+
 void carrega_idle(int *q)
 {
     int i;
@@ -235,14 +274,17 @@ int cria_inicial(int p, int *pt, int setor)
     tabela[p].na_fila = 0;
     for (i = 0; i < 16; i = i + 1) tabela[p].quadro[i] = 0;
     limpa_tabela(pt);
-    qdados = aloca_quadro(p, 128, 2);
-    pt[128] = 0xE000 | quadros[qdados].numero;
+    qdados = aloca_quadro(p, PAGINA_DADOS, 2);
+    if (qdados < 0) {
+        tabela[p].usado = 0;
+        return -1;
+    }
+    pt[PAGINA_DADOS] = 0xE000 | quadros[qdados].numero;
     tabela[p].quadro[6] = PAGINA;
     tabela[p].quadro[7] = 0;
     tabela[p].quadro[8] = 0x4000;       /* usuário + paginação */
     tabela[p].quadro[12] = (int) pt;    /* s4 = tabela de páginas */
     enfileira(p);
-    total_criados = total_criados + 1;
     return tabela[p].pid;
 }
 
@@ -275,10 +317,7 @@ void acorda_esperas(int pid)
     for (i = 0; i < N_PROCESSOS; i = i + 1)
         if (tabela[i].usado && tabela[i].estado == BLOQUEADO &&
             tabela[i].bloqueio == BLOQUEIO_ESPERA && tabela[i].espera_pid == pid) {
-            tabela[i].quadro[0] = 0;
-            tabela[i].bloqueio = 0;
-            muda_estado(i, PRONTO);
-            enfileira(i);
+            torna_pronto(i, 0);
         }
 }
 
@@ -311,6 +350,13 @@ void atualiza_idades(void)
 
 void escalonador(int *q)
 {
+    int i;
+
+    for (i = 0; i < N_PROCESSOS; i = i + 1)
+        if (tabela[i].usado && tabela[i].estado == BLOQUEADO &&
+            tabela[i].bloqueio == BLOQUEIO_LEITURA && kernel_console_disponivel())
+            torna_pronto(i, kernel_console_le());
+
     tempo = tempo + 1;
     atualiza_idades();
     if (atual >= 0) copia(tabela[atual].quadro, q);
@@ -326,6 +372,16 @@ void escalonador(int *q)
         enfileira(atual);
         atual = -1;
     }
+    seleciona(q);
+}
+
+void bloqueia_atual(int tipo, int alvo, int *q)
+{
+    tabela[atual].espera_pid = alvo;
+    tabela[atual].bloqueio = tipo;
+    tabela[atual].quadro[0] = 0;
+    muda_estado(atual, BLOQUEADO);
+    atual = -1;
     seleciona(q);
 }
 
@@ -353,11 +409,10 @@ int cria_por_programa(int programa)
             p = setor;
             break;
         }
-    if (p < 0 || (programa != 0 && programa != 1)) return -1;
-    if (programa == 0) setor = 0;
-    else setor = MAX_CODIGO;
-    if (p < 2) return -1;
-    cria_inicial(p, tabelas_extra[p - 2], setor);
+    if (p < 1 || (programa != 0 && programa != 1)) return -1;
+    if (programa == 0) setor = MAX_CODIGO;
+    else setor = MAX_CODIGO * 2;
+    cria_inicial(p, tabelas_extra[p - 1], setor);
     return tabela[p].pid;
 }
 
@@ -370,6 +425,8 @@ void imprime_relatorio(void)
     kernel_imprime_dec(total_preempcoes);
     kernel_imprime("\nquadros limite: ");
     kernel_imprime_dec(N_QUADROS);
+    kernel_imprime("\nescritas de paginas modificadas no swap: ");
+    kernel_imprime_dec(total_escritas_swap);
     kernel_imprime("\nprocessos:\n");
     for (i = 0; i < N_PROCESSOS; i = i + 1)
         if (tabela[i].usado) {
@@ -386,7 +443,7 @@ void imprime_relatorio(void)
 void inicializa(int *boot, int *pt_a, int *pt_b, int *fim_estaticos)
 {
     int i;
-    int p;
+    (void) pt_b;
     base_quadro = ((int) fim_estaticos + PAGINA - 1) / PAGINA;
     for (i = 0; i < N_QUADROS; i = i + 1) {
         quadros[i].usado = 0;
@@ -400,15 +457,13 @@ void inicializa(int *boot, int *pt_a, int *pt_b, int *fim_estaticos)
     ordem_quadro = 1;
     total_faltas = 0;
     total_preempcoes = 0;
+    total_escritas_swap = 0;
     tempo = 0;
     cria_inicial(0, pt_a, 0);
-    cria_inicial(1, pt_b, MAX_CODIGO);
-    p = 0;
-    atual = p;
-    muda_estado(p, EXECUTANDO);
+    atual = 0;
+    muda_estado(atual, EXECUTANDO);
     quantum_restante = QUANTUM;
     carrega_todas_paginas(0);
-    carrega_todas_paginas(1);
     copia(boot, tabela[0].quadro);
 }
 
@@ -425,10 +480,7 @@ int atende_syscall(int *q, int numero, int a1, int a2, int a3, int a4)
     if (numero == SO_LE) {
         if (kernel_console_disponivel()) retorno = kernel_console_le();
         else {
-            tabela[atual].bloqueio = BLOQUEIO_LEITURA;
-            muda_estado(atual, BLOQUEADO);
-            atual = -1;
-            seleciona(q);
+            bloqueia_atual(BLOQUEIO_LEITURA, -1, q);
             return q[0];
         }
     } else if (numero == SO_ESCREVE) kernel_putc(a1);
@@ -454,11 +506,7 @@ int atende_syscall(int *q, int numero, int a1, int a2, int a3, int a4)
         if (p < 0 || p == atual) retorno = -1;
         else if (tabela[p].estado == MORTO) retorno = 0;
         else {
-            tabela[atual].espera_pid = a1;
-            tabela[atual].bloqueio = BLOQUEIO_ESPERA;
-            muda_estado(atual, BLOQUEADO);
-            atual = -1;
-            seleciona(q);
+            bloqueia_atual(BLOQUEIO_ESPERA, a1, q);
             return q[0];
         }
     } else retorno = -1;
@@ -467,13 +515,3 @@ int atende_syscall(int *q, int numero, int a1, int a2, int a3, int a4)
     return q[0];
 }
 
-void inicial(void)
-{
-    int a;
-    int b;
-    a = so_cria(0);
-    b = so_cria(1);
-    so_espera(a);
-    so_espera(b);
-    so_mata(-1);
-}

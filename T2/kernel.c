@@ -18,11 +18,6 @@
 #define ESCALONADOR_ATIVO ESCALONADOR_ROUND_ROBIN
 #define PRIORIDADE_ESCALA 1000
 #define PRIORIDADE_INICIAL 500
-#define DEMO_COM_LEITOR 1
-#ifndef TESTE_PREEMPCACAO
-#define TESTE_PREEMPCACAO 0
-#endif
-
 #define SO_LE 0
 #define SO_ESCREVE 1
 #define SO_CRIA_PROC 2
@@ -85,19 +80,7 @@ void kernel_imprime_dec(int n);
 void kernel_halt(void);
 
 void entrada_init(void);
-void entrada_a(void);
-void entrada_b(void);
-void entrada_leitor(void);
 void so_idle(void);
-int so_escreve(int c);
-int so_le(void);
-int so_cria(void (*f)(void));
-int so_mata(int pid);
-int so_espera(int pid);
-
-#if TESTE_PREEMPCACAO
-#include "teste_preempcao.c"
-#endif
 
 void copia(int *destino, int *origem)
 {
@@ -509,63 +492,3 @@ int atende_syscall(int *quadro, int numero, int a1, int a2, int a3, int a4)
     return quadro[0];
 }
 
-/* Processos de demonstração: todos os acessos privilegiados passam por
- * chamadas de sistema. */
-void atraso(void)
-{
-    int i;
-    i = 0;
-    while (i < 120) i = i + 1;
-}
-
-void entrada_a(void)
-{
-    int i;
-    for (i = 0; i < 5; i = i + 1) {
-        so_escreve('A');
-        atraso();
-    }
-    so_mata(-1);
-}
-
-void entrada_b(void)
-{
-    int i;
-    for (i = 0; i < 5; i = i + 1) {
-        so_escreve('B');
-        atraso();
-    }
-    so_mata(-1);
-}
-
-void entrada_leitor(void)
-{
-    int c;
-    so_escreve('?');
-    c = so_le();
-    so_escreve(c);
-    so_mata(-1);
-}
-
-void entrada_init(void)
-{
-#if TESTE_PREEMPCACAO
-    entrada_init_preempcao();
-#else
-    int a;
-    int b;
-    int leitor;
-    a = so_cria(entrada_a);
-    b = so_cria(entrada_b);
-#if DEMO_COM_LEITOR
-    leitor = so_cria(entrada_leitor);
-#endif
-    so_espera(a);
-    so_espera(b);
-#if DEMO_COM_LEITOR
-    /* Sem entrada, encerra o leitor bloqueado para permitir o relatorio. */
-    so_mata(leitor);
-#endif
-    so_mata(-1);
-#endif
-}

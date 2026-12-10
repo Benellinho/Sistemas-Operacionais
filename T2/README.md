@@ -11,6 +11,10 @@ O núcleo e os processos estão em C. `ponte.asm` contém somente a fronteira
 que o subconjunto C do `mcc` não oferece: `trap 7`, `rete`, programação do
 relógio, leitura de portas e inicialização do primeiro quadro.
 
+O kernel fica em `kernel.c`; os processos de demonstração ficam em
+`processos_usuario.c` e o cenário de preempção em `teste_preempcao.c`.
+Eles executam em modo usuário e acessam o SO somente pelas chamadas de sistema.
+
 ## Compilar
 
 ```text
@@ -50,10 +54,10 @@ processo.
 
 ## Teste automatizado
 
-No Windows PowerShell, execute na raiz do projeto:
+No WSL, execute na raiz do projeto:
 
-```powershell
-.\T2\teste_t2.ps1
+```sh
+make -C T2 teste
 ```
 
 O teste compila o T2 e verifica a proteção de E/S, a saída dos processos, o
@@ -61,10 +65,8 @@ bloqueio de `SO_LE` sem entrada e o desbloqueio ao fornecer `x` ao console.
 
 Para testar especificamente a preempção por fim de quantum:
 
-```powershell
-mingw32-make -C T2 teste-preempcao
-& .\mancha\simulador_completo\bin\simulador_headless.exe `
-    T2\teste_preempcao.mob -n 2000000
+```sh
+make -C T2 run-preempcao
 ```
 
 O cenário cria três processos em C que executam laços longos sem bloquear.

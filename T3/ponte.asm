@@ -98,6 +98,18 @@ _f_kernel_disco_le:
         pop bp
         ret
 
+_f_kernel_disco_escreve:
+        push bp
+        ld bp, sp
+        ld r2, (bp+4)
+        ld r3, (bp+6)
+        ld r0, 0
+        ld r1, 0
+        call bios_disco_escreve_setor
+        ld sp, bp
+        pop bp
+        ret
+
 _f_kernel_halt:
         halt
         ret
